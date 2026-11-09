@@ -10,5 +10,11 @@
       "destination": "https://api.univerin.in/admin/",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }
