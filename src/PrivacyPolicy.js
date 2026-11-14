@@ -52,18 +52,18 @@ export default function PrivacyPolicy() {
 
         <section style={styles.section}>
           <h2 style={styles.h2}>5. Data Security</h2>
-          <p style={styles.p}>We implement industry-standard security measures to protect your data. All data is transmitted over HTTPS. Passwords are encrypted and never stored in plain text.</p>
+          <p style={styles.p}>We use security measures designed to protect personal information, including HTTPS for communication with our services. No method of electronic storage or transmission is completely secure.</p>
         </section>
 
         <section style={styles.section}>
           <h2 style={styles.h2}>6. Account Deletion</h2>
-          <p style={styles.p}>You can request account deletion by contacting us at privacy@univerin.in. We will delete your personal data within 30 days of the request.</p>
+          <p style={styles.p}>You can request deletion of your UNIVERIN account and associated personal data through the app or by emailing contact@univerin.in. We may contact you to verify account ownership. Certain transaction, financial, or legally required records may be retained. For more information, visit www.univerin.in/delete-account.</p>
         </section>
 
         <section style={styles.section}>
           <h2 style={styles.h2}>7. Contact Us</h2>
           <p style={styles.p}>For privacy concerns, contact us at:</p>
-          <p style={styles.p}><strong>Email:</strong> privacy@univerin.in</p>
+          <p style={styles.p}><strong>Email:</strong> contact@univerin.in</p>
           <p style={styles.p}><strong>Address:</strong> Univerin Private Limited, 4/11, Sankarapuram, Govindampalli, Obulavaripalle - 516105, Andhra Pradesh, India</p>
         </section>
 
