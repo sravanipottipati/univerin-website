@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← Back to Home</button>
         <h1 style={styles.title}>Privacy Policy</h1>
-        <p style={styles.updated}>Last updated: May 2026</p>
+        <p style={styles.updated}>Last updated: November 14, 2026</p>
       </div>
       <div style={styles.content}>
 
@@ -56,12 +56,53 @@ export default function PrivacyPolicy() {
         </section>
 
         <section style={styles.section}>
-          <h2 style={styles.h2}>6. Account Deletion</h2>
-          <p style={styles.p}>You can request deletion of your UNIVERIN account and associated personal data through the app or by emailing contact@univerin.in. We may contact you to verify account ownership. Certain transaction, financial, or legally required records may be retained. For more information, visit www.univerin.in/delete-account.</p>
+          <h2 style={styles.h2}>6. Account and Data Deletion</h2>
+          <p style={styles.p}>
+            Eligible buyer accounts can be deactivated through the UNIVERIN
+            mobile app by opening Profile, selecting Delete Account, and
+            confirming the action.
+          </p>
+          <p style={styles.p}>
+            Buyers, sellers, and delivery partners can also request account
+            and associated personal data deletion by emailing
+            contact@univerin.in. We may verify account ownership before
+            processing a request.
+          </p>
+          <p style={styles.p}>
+            Account deactivation does not necessarily erase all associated
+            personal information immediately. To request deletion of
+            remaining personal information, contact us by email.
+          </p>
+          <p style={styles.p}>
+            For instructions, visit{' '}
+            <a href="https://www.univerin.in/delete-account">
+              www.univerin.in/delete-account
+            </a>.
+          </p>
         </section>
 
         <section style={styles.section}>
-          <h2 style={styles.h2}>7. Contact Us</h2>
+          <h2 style={styles.h2}>7. Data Retention</h2>
+          <p style={styles.p}>
+            We retain information as needed to provide our services,
+            manage accounts and orders, resolve disputes, and meet
+            applicable legal and regulatory obligations.
+          </p>
+          <p style={styles.p}>
+            Certain order, transaction, financial, and legally required
+            records may be retained after account deactivation or a
+            deletion request. Retention depends on the purpose for
+            which the information was collected and applicable
+            requirements.
+          </p>
+          <p style={styles.p}>
+            You can contact us to ask about the information associated
+            with your account and request deletion of eligible data.
+          </p>
+        </section>
+
+        <section style={styles.section}>
+          <h2 style={styles.h2}>8. Contact Us</h2>
           <p style={styles.p}>For privacy concerns, contact us at:</p>
           <p style={styles.p}><strong>Email:</strong> contact@univerin.in</p>
           <p style={styles.p}><strong>Address:</strong> Univerin Private Limited, 4/11, Sankarapuram, Govindampalli, Obulavaripalle - 516105, Andhra Pradesh, India</p>
