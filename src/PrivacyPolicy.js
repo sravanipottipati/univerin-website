@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← Back to Home</button>
         <h1 style={styles.title}>Privacy Policy</h1>
-        <p style={styles.updated}>Last updated: November 14, 2026</p>
+        <p style={styles.updated}>Last updated: November 21, 2026</p>
       </div>
       <div style={styles.content}>
 
@@ -24,7 +24,11 @@ export default function PrivacyPolicy() {
             <li style={styles.li}><strong>Personal Information:</strong> Name, phone number, email address</li>
             <li style={styles.li}><strong>Location Data:</strong> Precise location to show nearby shops</li>
             <li style={styles.li}><strong>Order History:</strong> Items ordered, delivery addresses, order status</li>
-            <li style={styles.li}><strong>Device Information:</strong> Device ID for push notifications</li>
+            <li style={styles.li}><strong>Device Information:</strong> Device identifiers and push notification tokens used to deliver notifications.</li>
+            <li style={styles.li}><strong>Location Information:</strong> Buyers and vendors may provide location information to find nearby shops, select delivery addresses, or register shop locations. Delivery partners may provide precise location while Online, including when the app is closed or not in use, to support nearby order matching and delivery tracking.</li>
+            <li style={styles.li}><strong>Uploaded Images and Documents:</strong> Profile photographs, product images, return-related photos, vendor business documents, and delivery partner identity and verification documents, where applicable.</li>
+            <li style={styles.li}><strong>Business and Verification Information:</strong> Vendor shop details, applicable banking and tax information, and delivery partner vehicle, licence, and identity verification information.</li>
+            <li style={styles.li}><strong>Payment and Transaction Information:</strong> Order totals, payment status, payment references, refund requests, and settlement-related records.</li>
           </ul>
         </section>
 
@@ -41,12 +45,37 @@ export default function PrivacyPolicy() {
         </section>
 
         <section style={styles.section}>
+          <h2 style={styles.h2}>3A. Background Location for Delivery Partners</h2>
+          <p style={styles.p}>
+            UNIVERIN collects precise location data from delivery partners
+            when they choose to go Online, including when the application
+            is closed or not in use. This supports matching delivery partners
+            with nearby orders and tracking deliveries.
+          </p>
+          <p style={styles.p}>
+            Background location access requires the delivery partner's
+            permission. Delivery partners can switch Offline to stop
+            location tracking. Location permissions can also be managed
+            through Android device settings.
+          </p>
+          <p style={styles.p}>
+            Location information may be processed by UNIVERIN's servers
+            and disclosed to relevant parties when necessary to coordinate
+            deliveries. Location collection is not used for advertising.
+          </p>
+        </section>
+
+        <section style={styles.section}>
           <h2 style={styles.h2}>4. Data Sharing</h2>
           <p style={styles.p}>We do not sell your personal data. We may share your information with:</p>
           <ul style={styles.ul}>
             <li style={styles.li}><strong>Local Vendors:</strong> Your name, delivery address and phone for order fulfillment</li>
             <li style={styles.li}><strong>Payment Gateway:</strong> Razorpay handles all payment data securely</li>
-            <li style={styles.li}><strong>SMS Provider:</strong> Phone number for OTP verification only</li>
+            <li style={styles.li}><strong>SMS Provider:</strong> Phone numbers used to deliver OTP verification messages.</li>
+            <li style={styles.li}><strong>Delivery Partners:</strong> Information needed to complete assigned deliveries, such as delivery addresses and order contact details.</li>
+            <li style={styles.li}><strong>Firebase and Google Services:</strong> Authentication, push notification delivery, and related application services, as applicable.</li>
+            <li style={styles.li}><strong>Cloudinary:</strong> Storage and processing of uploaded images and documents.</li>
+            <li style={styles.li}><strong>Hosting and Infrastructure Providers:</strong> Authorized service providers supporting application hosting, database operations, and related infrastructure.</li>
           </ul>
         </section>
 

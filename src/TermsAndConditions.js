@@ -8,7 +8,7 @@ export default function TermsAndConditions() {
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← Back to Home</button>
         <h1 style={styles.title}>Terms & Conditions</h1>
-        <p style={styles.updated}>Last updated: May 2026</p>
+        <p style={styles.updated}>Last updated: November 21, 2026</p>
       </div>
       <div style={styles.content}>
 
@@ -39,7 +39,7 @@ export default function TermsAndConditions() {
             <li style={styles.li}>Prices are set by vendors and may vary</li>
             <li style={styles.li}>Payment can be made via Cash on Delivery or Online Payment</li>
             <li style={styles.li}>Platform fee and delivery charges apply as shown at checkout</li>
-            <li style={styles.li}>GST (18%) is applicable on platform and delivery fees</li>
+            <li style={styles.li}>Applicable taxes on platform and delivery fees are calculated according to relevant tax requirements and displayed where applicable</li>
           </ul>
         </section>
 
@@ -58,8 +58,42 @@ export default function TermsAndConditions() {
             <li style={styles.li}>Vendors must provide accurate product information and pricing</li>
             <li style={styles.li}>Vendors are responsible for the quality of their products</li>
             <li style={styles.li}>Platform fee is charged per order as per the vendor's category</li>
-            <li style={styles.li}>Earnings are settled weekly by Univerin admin</li>
+            <li style={styles.li}>Vendor settlements are processed according to applicable settlement arrangements, transaction verification, and outstanding adjustments</li>
           </ul>
+        </section>
+
+        <section style={styles.section}>
+          <h2 style={styles.h2}>6A. Delivery Partner Terms</h2>
+          <ul style={styles.ul}>
+            <li style={styles.li}>Delivery partners must provide accurate identity, vehicle, and contact information where required.</li>
+            <li style={styles.li}>Delivery partners are responsible for handling assigned orders carefully and following applicable delivery instructions.</li>
+            <li style={styles.li}>Delivery partners must comply with applicable traffic, licensing, and safety requirements.</li>
+            <li style={styles.li}>When a delivery partner chooses to go Online, location information may be collected, including in the background, for nearby order matching and delivery tracking.</li>
+            <li style={styles.li}>Delivery partners can switch Offline to stop location tracking and may manage location permissions through their device settings.</li>
+          </ul>
+        </section>
+
+        <section style={styles.section}>
+          <h2 style={styles.h2}>6B. Refunds, Cancellations and Returns</h2>
+          <p style={styles.p}>
+            Order cancellations, returns, and refunds are subject to
+            eligibility requirements and applicable consumer rights.
+            Please review our{' '}
+            <a href="/refund-policy">Refund & Cancellation Policy</a>
+            {' '}for details.
+          </p>
+        </section>
+
+        <section style={styles.section}>
+          <h2 style={styles.h2}>6C. Account Deletion and Privacy</h2>
+          <p style={styles.p}>
+            Users may request account deletion, subject to verification
+            and applicable data retention requirements.
+            Instructions are available on our{' '}
+            <a href="/delete-account">Account Deletion page</a>.
+            Information about personal data is provided in our{' '}
+            <a href="/privacy-policy">Privacy Policy</a>.
+          </p>
         </section>
 
         <section style={styles.section}>

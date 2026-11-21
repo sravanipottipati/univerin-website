@@ -8,7 +8,7 @@ export default function RefundPolicy() {
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← Back to Home</button>
         <h1 style={styles.title}>Refund & Cancellation Policy</h1>
-        <p style={styles.updated}>Last updated: May 2026</p>
+        <p style={styles.updated}>Last updated: November 21, 2026</p>
       </div>
       <div style={styles.content}>
 
@@ -31,10 +31,10 @@ export default function RefundPolicy() {
         <section style={styles.section}>
           <h2 style={styles.h2}>3. Refund Process</h2>
           <ul style={styles.ul}>
-            <li style={styles.li}>Contact us within 24 hours of delivery with photo evidence</li>
-            <li style={styles.li}>Refund requests are reviewed within 2 business days</li>
-            <li style={styles.li}>Approved refunds are processed within 5-7 business days</li>
-            <li style={styles.li}>Refund will be credited to the original payment method</li>
+            <li style={styles.li}>Report delivery problems as soon as possible through the app or customer support. Provide relevant photographs and order details where available.</li>
+            <li style={styles.li}>Refund and return requests are reviewed for eligibility. Additional information may be requested during review.</li>
+            <li style={styles.li}>Approved refunds are processed according to the applicable payment method and payment provider timelines. Customer support can provide updates about individual requests.</li>
+            <li style={styles.li}>For eligible prepaid orders, refunds are generally initiated through the original payment provider. Alternative arrangements may be required where supported.</li>
           </ul>
         </section>
 
@@ -49,7 +49,7 @@ export default function RefundPolicy() {
 
         <section style={styles.section}>
           <h2 style={styles.h2}>5. Cash on Delivery Orders</h2>
-          <p style={styles.p}>For COD orders, refunds will be processed via bank transfer. Please provide your bank account details when contacting support.</p>
+          <p style={styles.p}>For eligible Cash on Delivery orders, please contact customer support to arrange the applicable refund method. Do not send sensitive banking information through unsecured channels.</p>
         </section>
 
         <section style={styles.section}>

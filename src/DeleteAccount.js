@@ -77,9 +77,27 @@ export default function DeleteAccount() {
           address above.
         </p>
         <p>
-          Certain order, transaction, financial, and legally
-          required records may be retained where necessary
-          for applicable legal or regulatory obligations.
+          Depending on your account type and applicable retention
+          requirements, information eligible for deletion may include
+          your name, contact information, saved addresses, profile
+          information, notification tokens, uploaded photographs,
+          and identity or business verification documents.
+        </p>
+        <p>
+          Certain order, transaction, financial, refund, settlement,
+          and legally required records may be retained where
+          necessary to comply with applicable obligations,
+          resolve disputes, or prevent fraud.
+        </p>
+        <p>
+          Requests involving outstanding orders, refunds, payments,
+          deliveries, or other obligations may require additional
+          review before deletion can be completed.
+        </p>
+        <p>
+          For questions about the status of your deletion request
+          or information retained after account deactivation,
+          contact contact@univerin.in.
         </p>
       </section>
 
