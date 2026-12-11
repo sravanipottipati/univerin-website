@@ -2,18 +2,21 @@
   "redirects": [
     {
       "source": "/admin",
-      "destination": "https://api.univerin.in/admin/",
-      "permanent": false
-    },
-    {
-      "source": "/admin/",
-      "destination": "https://api.univerin.in/admin/",
+      "destination": "/admin/",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/admin/",
+      "destination": "https://univerin-admin.vercel.app/admin/"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://univerin-admin.vercel.app/admin/:path*"
+    },
+    {
+      "source": "/((?!api/|admin/).*)",
       "destination": "/index.html"
     }
   ]
