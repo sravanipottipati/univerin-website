@@ -37,7 +37,7 @@ function Awning({ x, w, a, b }) {
   );
 }
 
-function Shop({ x, w, top, wall, shade, sign, signText, name, stripes, delay, windows, children }) {
+export function Shop({ x, w, top, wall, shade, sign, signText, name, stripes, delay, windows, children }) {
   const id = `st-open-${name}`;
   const ox = x + 26, ow = w - 52;
   return (
@@ -57,7 +57,7 @@ function Shop({ x, w, top, wall, shade, sign, signText, name, stripes, delay, wi
   );
 }
 
-const Counter = ({ x, w, fill, top }) => (
+export const Counter = ({ x, w, fill, top }) => (
   <g><rect x={x} y="404" width={w} height="66" fill={fill} /><rect x={x - 4} y="396" width={w + 8} height="12" fill={top} /></g>
 );
 

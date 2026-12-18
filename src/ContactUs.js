@@ -8,7 +8,7 @@ import './Home.css';
 const TOPICS = [
   ['A problem with your order', 'Keep the order number ready. You will find it in the app under Orders.', '/refund-policy', 'Refunds and cancellation'],
   ['Your account and your data', 'You can ask us to delete your account at any time.', '/delete-account', 'Delete your account'],
-  ['How we use your information', 'Privacy questions go to privacy@univerin.in.', '/privacy-policy', 'Read the privacy policy'],
+  ['How we use your information', 'Privacy questions go to support@univerin.in.', '/privacy-policy', 'Read the privacy policy'],
 ];
 
 export default function ContactUs() {
@@ -30,7 +30,7 @@ export default function ContactUs() {
         <section className="help-more">
           <Curve fill="#ffd9a6" />
           <div><h2>Do you run a restaurant?</h2><p>To list your restaurant, bakery, café or juice shop, register in the app or send your shop details to <a href="mailto:support@univerin.in">support@univerin.in</a>.</p></div>
-          <address><h2>Registered address</h2><p>Univerin Private Limited<br />4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p></address>
+          <address><h2>Operational address</h2><p>Univerin Private Limited<br />4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p></address>
         </section>
       </main>
       <Foot />

@@ -126,7 +126,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (max-height: 760px) and (min-width: 760px) { .phone { --k: .86; } }
 @media (max-height: 640px) and (min-width: 760px) { .phone { --k: .72; } }
 @media (min-height: 960px) and (min-width: 1500px) { .phone { --k: 1.22; } }
-@media (max-width: 1060px) { .top nav { margin-left: auto; margin-right: 16px; } .top nav a:not(:first-child) { display: none; } .top nav a { font-size: 15px; white-space: nowrap; } }
 @media (max-width: 960px) {
   .shops-in { grid-template-columns: 1fr; } .shops-in > div { padding-bottom: 0; } .ride-in, .foot-in { grid-template-columns: 1fr 1fr; } .food ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -143,11 +142,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (max-width: 560px) { .shops dl, .foot-in { grid-template-columns: 1fr; } .play, .solid, .line { width: 100%; justify-content: center; } }
 .st-sign { font: 800 38px 'Anek Telugu', sans-serif; } .st-shutter { transform: translateY(-190px); } .st-ride { transform: translateX(620px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .p-layer, .home .dish, .dish img, .awning, .receipt, .sk-light, .partner img { transition: none !important; } .aw-flap, .swing, .sk-ride { animation: none !important; } .sk-ride { transform: translateX(430px); } }
-@media (max-width: 480px) {
-  .top { padding-left: 12px; gap: 12px; } .top > *, .top nav a { flex-shrink: 0; } .top nav { margin-right: 10px; }
-  .top .top-logo img { width: 100px; height: auto; } .top .top-get { padding-left: 12px; padding-right: 12px; font-size: 14px; white-space: nowrap; }
-}
-@media (max-width: 350px) { .top .top-logo img { width: 84px; } .top nav a { font-size: 14px; } }
 .home .sub { margin-top: 14px; font-size: clamp(19px, 1.7vw, 24px); font-weight: 650; line-height: 1.3; text-wrap: balance; }
 
 /* ── shaped edges between the parts (Edges.js) ── */
@@ -172,3 +166,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (max-width: 960px) { .shops-in > div { padding-bottom: 0; } .open-sign { display: none; } .shops-in > .shop-side { margin-top: 0; } .food ul { row-gap: 100px; } .food li { height: 190px; } .dish { width: 190px; } }
 @media (max-width: 759px) { .food ul { gap: 84px 12px; margin: 92px 0 72px; } .food li { height: 146px; border-radius: 28px; padding-bottom: 14px; } .dish { width: 154px; bottom: 46px; } .app-band { padding-top: 44px; } .partner { margin: 0 -14px; } }
 #top .foot .curve { height: clamp(14px, 2.4vw, 36px); }
+.sides .scene { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; border-radius: 28px; overflow: hidden; margin-bottom: 20px; }
+.sides .road { background: var(--deep); position: relative; } .sides .road img { position: absolute; width: 128%; max-width: none; height: auto; margin: 0; left: -22%; bottom: -8%; }
+@media (max-width: 860px) { .sides > div { max-width: 560px; } }
+
+/* ── policy pages ── */
+.policy-top { background: var(--blue); color: #fff; padding: clamp(116px, 10.5vw, 150px) var(--gut) calc(clamp(30px, 3vw, 46px) + 4.6vw); } .policy-top p { margin-top: 10px; }
+.policy h1 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; }
+.policy-text { position: relative; padding: clamp(22px, 3vw, 44px) var(--gut) calc(40px + 5vw); } .policy-text > section { max-width: 780px; margin: 0 auto 44px; }
+.policy-text h2 { font-size: clamp(21px, 1.8vw, 26px); letter-spacing: -.015em; line-height: 1.25; margin-bottom: 10px; } .policy-text h3 { font-size: 20px; line-height: 1.25; }
+.policy-text p { margin: 10px 0; color: #33426b; } .policy-text ul, .policy-text ol { margin: 10px 0; padding-left: 22px; color: #33426b; } .policy-text li { margin: 7px 0; padding-left: 4px; list-style: disc; } .policy-text ol li { list-style: decimal; } .policy-text a { color: var(--blue); font-weight: 600; overflow-wrap: anywhere; }
+.steps { margin: 14px 0 18px !important; } .steps div { padding: 14px 0 12px; border-top: 1px solid #d5ddef; } .steps div:last-child { border-bottom: 1px solid #d5ddef; } .steps dt { font-weight: 700; font-size: 18px; line-height: 1.3; } .steps dd { color: #33426b; }
+.models { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0 24px; } .models article { display: flex; flex-direction: column; padding: 24px 22px 14px; border-radius: 24px; background: #e6efff; } .models article + article { background: #ffe9ca; }
+.models dl { margin: 8px 0 0 !important; } .models dl div { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0 5px; } .models dd { font-weight: 600; white-space: nowrap; } .models .sum { border-top: 2px solid var(--ink); margin-top: 6px; padding-top: 11px; font-weight: 750; font-size: 20px; } .models .sum dd { font-weight: 750; } .models .small { font-size: 15px; }
+.note { padding: 16px 20px 12px !important; border-radius: 16px; background: #f1f4fa; }
+@media (max-width: 640px) { .models { grid-template-columns: 1fr; } }
+
+/* ── menu button on phones and small tablets ── */
+.top-menu { display: none; }
+@media (max-width: 1060px) {
+  .top { gap: 10px; } .top > * { flex-shrink: 0; }
+  .top-menu { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 13px 0; border: 0; border-radius: 12px; background: #e6efff; color: var(--ink); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+  .bars { display: grid; gap: 4px; margin-top: -3px; } .bars i { display: block; width: 17px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+  .open .bars i:nth-child(1) { transform: translateY(6px) rotate(45deg); } .open .bars i:nth-child(2) { opacity: 0; } .open .bars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .top nav { position: absolute; top: calc(100% + 8px); left: 0; right: 0; display: none; gap: 0; padding: 8px 20px; background: #fff; border-radius: 18px; box-shadow: 0 18px 44px rgba(6, 22, 70, .3); } .top.open nav { display: grid; }
+  .top nav a { display: block; padding: 15px 2px 11px; font-size: 18px; font-weight: 600; border-bottom: 1px solid #e3e9f6; } .top nav a:last-child { border-bottom: 0; }
+}
+@media (max-width: 480px) { .top { padding-left: 12px; gap: 8px; } .top .top-logo img { width: 100px; } .top .top-get { padding-left: 12px; padding-right: 12px; font-size: 14px; } .top-menu { padding: 3px 11px 0; font-size: 14px; } }
+@media (max-width: 350px) { .top .top-logo img { width: 80px; } .top-menu { gap: 7px; padding: 3px 9px 0; } .top .top-get { padding-left: 10px; padding-right: 10px; } }

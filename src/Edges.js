@@ -48,7 +48,7 @@ export const Skyline = () => (
   <svg className="edge skyline" viewBox="0 0 1440 190" aria-hidden="true">
     <defs><linearGradient id="sk-beam"><stop offset="0" stopColor="#ffe9b0" stopOpacity=".75" /><stop offset="1" stopColor="#ffe9b0" stopOpacity="0" /></linearGradient></defs>
     <path d="M0 191 V70 H30 V44 H96 V70 H150 V50 H200 V66 H300 V34 H350 V60 H460 V30 H520 V66 H600 V48 H690 V66 H770 V36 H850 V54 H930 V40 H990 V66 H1080 V28 H1140 V60 H1240 V36 H1300 V64 H1400 V48 H1440 V191 Z" fill="#b98a78" opacity=".45" />
-    <path d="M0 191 V78 H48 V56 H124 V84 H206 V28 H214 V20 H262 V28 H290 V74 H372 V64 H444 V88 H496 V40 H580 V76 H664 V70 H742 V90 H808 V22 H826 V8 H832 V22 H892 V62 H970 V62 H1064 V86 H1136 V38 H1212 V72 H1290 V52 H1384 V80 H1440 V191 Z" fill="#0a2472" />
+    <path d="M-4 191 V78 H48 V56 H124 V84 H206 V28 H214 V20 H262 V28 H290 V74 H372 V64 H444 V88 H496 V40 H580 V76 H664 V70 H742 V90 H808 V22 H826 V8 H832 V22 H892 V62 H970 V62 H1064 V86 H1136 V38 H1212 V72 H1290 V52 H1384 V80 H1444 V191 Z" fill="#0a2472" />
     {LIGHTS.map(([x, y], i) => <rect key={`${x}-${y}`} className="sk-light" style={{ transitionDelay: `${0.3 + ((i * 7) % 19) * 0.09}s` }} x={x} y={y} width="10" height="13" rx="2" fill="#ffcf7d" />)}
     <path d="M0 178 H1440" stroke="#3c60ad" strokeWidth="3" strokeDasharray="34 26" />
     <g className="sk-ride"><path d="M62 137 L190 152 V176 L62 144 Z" fill="url(#sk-beam)" /><g transform="translate(0 115) scale(.36)"><ScooterArt /></g></g>

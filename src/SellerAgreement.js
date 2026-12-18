@@ -1,67 +1,78 @@
+// The two billing models follow billing/engine.py in the backend (standard rates, 13 Dec 2026).
+// TODO when BILLING_V2_ENABLED is switched on: remove the "Until the new billing starts" note.
 import React from 'react';
+import Policy, { Mail } from './Policy';
+
+const Row = ({ name, value, total }) => <div className={total ? 'sum' : undefined}><dt>{name}</dt><dd>{value}</dd></div>;
 
 export default function SellerAgreement() {
   return (
-    <div style={{ fontFamily: "Arial, sans-serif", maxWidth: 700, margin: "0 auto", padding: "40px 20px" }}>
-      <div style={{ textAlign: "center", marginBottom: 30 }}>
-        <h1 style={{ color: "#1669ef", fontSize: 28 }}>Univerin Seller Agreement</h1>
-        <p style={{ color: "#666" }}>Please read carefully before registering as a seller</p>
-      </div>
-
-      <div style={{ backgroundColor: "#eff6ff", border: "1px solid #1669ef", borderRadius: 12, padding: 20, marginBottom: 24 }}>
-        <h3 style={{ color: "#1669ef", margin: "0 0 8px" }}>FSSAI Compliance</h3>
-        <p style={{ color: "#444", fontSize: 14, margin: 0 }}>All food sellers must hold a valid FSSAI license. Univerin will verify your FSSAI number before activating your account.</p>
-      </div>
-
-      <h2 style={{ color: "#111", fontSize: 18 }}>1. FSSAI License Requirements</h2>
-      <ul style={{ color: "#444", fontSize: 14, lineHeight: 1.8 }}>
-        <li>You must hold a valid FSSAI License/Registration at the time of onboarding</li>
-        <li>You must upload your FSSAI certificate during registration</li>
-        <li>You must notify Univerin immediately if your FSSAI license expires or is cancelled</li>
-        <li>Selling food without a valid FSSAI license is a punishable offense under FSS Act, 2006</li>
-      </ul>
-
-      <h2 style={{ color: "#111", fontSize: 18 }}>2. Accurate Product Listing</h2>
-      <ul style={{ color: "#444", fontSize: 14, lineHeight: 1.8 }}>
-        <li>Provide accurate product name, price, ingredients, net weight, expiry date</li>
-        <li>Do not make false or misleading claims about products</li>
-        <li>Update listings immediately when product information changes</li>
-        <li>All products must comply with FSSAI labeling requirements</li>
-      </ul>
-
-      <h2 style={{ color: "#111", fontSize: 18 }}>3. Food Safety Standards</h2>
-      <ul style={{ color: "#444", fontSize: 14, lineHeight: 1.8 }}>
-        <li>Comply with all provisions of FSS Act, 2006 and FSSAI regulations</li>
-        <li>Maintain proper hygiene in food preparation and storage</li>
-        <li>Do not sell adulterated, misbranded, or expired products</li>
-        <li>Use food-grade packaging materials only</li>
-      </ul>
-
-      <h2 style={{ color: "#111", fontSize: 18 }}>4. Commission & Tax</h2>
-      <ul style={{ color: "#444", fontSize: 14, lineHeight: 1.8 }}>
-        <li>Commission: Groceries 6%, Vegetables/Fruits 3%, Restaurant/Bakery/FastFood 20%</li>
-        <li>GST TCS @ 0.5% deducted (GST registered sellers only)</li>
-        <li>TDS @ 1% u/s 194-O deducted from all sellers</li>
-        <li>Weekly settlement to registered bank account</li>
-      </ul>
-
-      <h2 style={{ color: "#111", fontSize: 18 }}>5. Joint Liability</h2>
-      <ul style={{ color: "#444", fontSize: 14, lineHeight: 1.8 }}>
-        <li>You are solely responsible for quality and safety of your products</li>
-        <li>You agree to indemnify Univerin for any claims arising from your products</li>
-        <li>False FSSAI information may result in account termination and legal action</li>
-      </ul>
-
-      <div style={{ backgroundColor: "#f9fafb", border: "1px solid #e5e7eb", borderRadius: 12, padding: 20, marginTop: 30 }}>
-        <p style={{ color: "#666", fontSize: 13, margin: 0 }}>
-          By registering on Univerin, you confirm that you have read, understood, and agree to all terms of this Seller Agreement.
-          For queries: <a href="mailto:contact@univerin.in" style={{ color: "#1669ef" }}>contact@univerin.in</a>
-        </p>
-      </div>
-
-      <div style={{ borderTop: "1px solid #E5E7EB", marginTop: 40, paddingTop: 20, textAlign: "center" }}>
-        <p style={{ color: "#9CA3AF", fontSize: 14 }}>© 2026 Univerin Private Limited | contact@univerin.in</p>
-      </div>
-    </div>
+    <Policy title="Seller agreement" lead="Please read this before you register as a seller." updated="December 17, 2026">
+      <section>
+        <h2>1. How UNIVERIN earns: choose one of two models</h2>
+        <p>The example uses one dish with a menu price of ₹100.</p>
+        <div className="models">
+          <article>
+            <h3>Model A: your price + UNIVERIN margin</h3>
+            <p>You get your full menu price. UNIVERIN adds its margin of 25% on top, and the customer pays it.</p>
+            <dl><Row name="Your menu price" value="₹100" /><Row name="UNIVERIN margin (25%)" value="+ ₹25" /><Row name="Customer sees" value="₹125" /><Row total name="You get" value="₹100" /></dl>
+            <p className="small">UNIVERIN pays the delivery share from its own margin.</p>
+          </article>
+          <article>
+            <h3>Model B: your price − commission</h3>
+            <p>Customers see your own menu price. UNIVERIN takes a commission and your share of delivery from it.</p>
+            <dl><Row name="Customer sees" value="₹100" /><Row name="Commission (10%)" value="− ₹10" /><Row name="GST on commission (18%)" value="− ₹1.80" /><Row name="Your share of delivery (10%)" value="− ₹10" /><Row total name="You get" value="₹78.20" /></dl>
+            <p className="small">Every restaurant starts on Model B.</p>
+          </article>
+        </div>
+        <ul>
+          <li>You can ask to change your model in the app under My agreement. After UNIVERIN approves it, the new model starts the next day. Orders already placed keep their old model.</li>
+          <li>If you give an offer from your side, you pay for that discount. In Model B the commission is counted after your discount.</li>
+          <li>GST on food, the platform fee and delivery charges are shown to the customer separately.</li>
+          <li>These are the standard rates, before any tax that the law asks us to deduct, such as TDS. If UNIVERIN agrees different rates with you, the app shows them under My agreement.</li>
+        </ul>
+        <p className="note"><b>Until the new billing starts,</b> the commission is 20% of the food value, plus 18% GST on the commission, with no share of delivery. We will tell you before the two models start. My agreement in the app always shows the terms in use now.</p>
+      </section>
+      <section>
+        <h2>2. Payments to you</h2>
+        <ul><li>Your money is settled every week to the bank account you registered.</li><li>The app shows what you get for each order and every deduction.</li></ul>
+      </section>
+      <section>
+        <h2>3. FSSAI licence</h2>
+        <ul>
+          <li>You must hold a valid FSSAI licence or registration when you join, and upload the certificate.</li>
+          <li>UNIVERIN checks your FSSAI number before your account becomes active.</li>
+          <li>Tell us immediately if your licence expires or is cancelled.</li>
+          <li>Selling food without a valid FSSAI licence is an offence under the Food Safety and Standards Act, 2006.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Your menu</h2>
+        <ul>
+          <li>Give the correct name, price and description of every item, and the ingredients, net weight and expiry date where they apply.</li>
+          <li>Do not make false or misleading claims.</li>
+          <li>Update your menu as soon as something changes.</li>
+          <li>Packed items must follow the FSSAI labelling rules.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>5. Food safety</h2>
+        <ul>
+          <li>Follow the Food Safety and Standards Act, 2006 and the FSSAI regulations.</li>
+          <li>Keep your kitchen and storage clean.</li>
+          <li>Do not sell adulterated, misbranded or expired food.</li>
+          <li>Use only food-grade packing.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>6. Responsibility</h2>
+        <ul>
+          <li>You are solely responsible for the quality and safety of your products.</li>
+          <li>You agree to indemnify UNIVERIN for any claims arising from your products.</li>
+          <li>False FSSAI information may lead to closing your account and legal action.</li>
+        </ul>
+        <p>By registering on UNIVERIN, you confirm that you have read, understood and agree to this agreement. Questions: <Mail /></p>
+      </section>
+    </Policy>
   );
 }
