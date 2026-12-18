@@ -4,13 +4,12 @@ import Policy, { Mail } from './Policy';
 
 export default function RefundPolicy() {
   return (
-    <Policy title="Refund and cancellation policy" updated="December 17, 2026">
+    <Policy title="Refund and cancellation policy" updated="December 18, 2026">
       <section>
         <h2>1. Cancelling your order</h2>
         <dl className="steps">
           <div><dt>Before the restaurant accepts</dt><dd>Cancel at any time. You get a full refund.</dd></div>
-          <div><dt>Accepted, but cooking has not started</dt><dd>Cancel with the OTP we send to your phone. You get a full refund.</dd></div>
-          <div><dt>Cooking has started, or the food is due to be ready</dt><dd>The app can no longer cancel the order. Please contact UNIVERIN support.</dd></div>
+          <div><dt>After the restaurant accepts</dt><dd>Cooking starts as soon as the restaurant accepts, so the app can no longer cancel the order. Please contact UNIVERIN support.</dd></div>
         </dl>
         <p>To cancel, open the order in the app under Orders and choose Cancel Order.</p>
         <p>If the restaurant rejects your order, or does not accept it within 10 minutes, the order is cancelled automatically and you get a full refund.</p>
