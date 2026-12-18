@@ -31,7 +31,7 @@ export default function TermsAndConditions() {
           <ul>
             <li>Orders are subject to vendor availability and acceptance</li>
             <li>Prices are set by vendors and may vary</li>
-            <li>Payment can be made via Cash on Delivery or Online Payment</li>
+            <li>You pay with the payment options shown at checkout</li>
             <li>Platform fee and delivery charges apply as shown at checkout</li>
             <li>Applicable taxes on platform and delivery fees are calculated according to relevant tax requirements and displayed where applicable</li>
           </ul>

@@ -40,7 +40,7 @@ export default function RefundPolicy() {
       <section>
         <h2>5. How and when you get the money</h2>
         <p>Refunds go back to the payment method you used. They usually reach you in 5 to 7 working days. Your bank may need more time.</p>
-        <p>With Cash on Delivery nothing is paid in advance, so a cancelled order needs no refund. If there is a problem with a Cash on Delivery order you have paid for, contact support. Never share your card number, PIN or bank password with anyone.</p>
+        <p>Never share your card number, PIN or bank password with anyone.</p>
       </section>
       <section>
         <h2>6. Contact for refunds</h2>
