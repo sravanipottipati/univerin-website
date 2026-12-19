@@ -30,7 +30,8 @@ export default function ContactUs() {
         <section className="help-more">
           <Curve fill="#ffd9a6" />
           <div><h2>Do you run a restaurant?</h2><p>To list your restaurant, bakery, café or juice shop, register in the app or send your shop details to <a href="mailto:support@univerin.in">support@univerin.in</a>.</p></div>
-          <address><h2>Operational address</h2><p>Univerin Private Limited<br />4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p></address>
+          <address><h2>Operational address</h2><p>Univerin Private Limited<br />4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p>
+            <h2>Grievance officer</h2><p>Amudala Subramanyam<br /><a href="mailto:grievance@univerin.in">grievance@univerin.in</a><br /><a href="tel:+919000869619">+91 90008 69619</a></p><p>We confirm your complaint within 48 hours and settle it within one month.</p></address>
         </section>
       </main>
       <Foot />

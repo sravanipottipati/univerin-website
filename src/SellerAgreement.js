@@ -7,7 +7,7 @@ const Row = ({ name, value, total }) => <div className={total ? 'sum' : undefine
 
 export default function SellerAgreement() {
   return (
-    <Policy title="Seller agreement" lead="Please read this before you register as a seller." updated="December 17, 2026">
+    <Policy title="Seller agreement" lead="Please read this before you register as a seller." updated="December 19, 2026">
       <section>
         <h2>1. How UNIVERIN earns: choose one of two models</h2>
         <p>The example uses one dish with a menu price of ₹100.</p>
@@ -16,13 +16,13 @@ export default function SellerAgreement() {
             <h3>Model A: your price + UNIVERIN margin</h3>
             <p>You get your full menu price. UNIVERIN adds its margin of 25% on top, and the customer pays it.</p>
             <dl><Row name="Your menu price" value="₹100" /><Row name="UNIVERIN margin (25%)" value="+ ₹25" /><Row name="Customer sees" value="₹125" /><Row total name="You get" value="₹100" /></dl>
-            <p className="small">UNIVERIN pays the delivery share from its own margin.</p>
+            <p className="small">New restaurants start on Model A. UNIVERIN pays the delivery share from its own margin.</p>
           </article>
           <article>
             <h3>Model B: your price − commission</h3>
             <p>Customers see your own menu price. UNIVERIN takes a commission and your share of delivery from it.</p>
             <dl><Row name="Customer sees" value="₹100" /><Row name="Commission (10%)" value="− ₹10" /><Row name="GST on commission (18%)" value="− ₹1.80" /><Row name="Your share of delivery (10%)" value="− ₹10" /><Row total name="You get" value="₹78.20" /></dl>
-            <p className="small">Every restaurant starts on Model B.</p>
+            <p className="small">Restaurants that joined before December 19, 2026 stay on Model B until they choose Model A.</p>
           </article>
         </div>
         <ul>
