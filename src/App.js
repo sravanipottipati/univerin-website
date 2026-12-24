@@ -8,6 +8,7 @@ import TermsAndConditions from './TermsAndConditions';
 import RefundPolicy from './RefundPolicy';
 import ContactUs from './ContactUs';
 import About from './About';
+import SellerApp from './seller/SellerApp';
 
 // A new page opens at its top; a link such as /#food opens the home page at that part.
 function ScrollToTop() {
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/delete-account" element={<DeleteAccount />} />
         <Route path="/seller-agreement" element={<SellerAgreement />} />
+        <Route path="/seller" element={<SellerApp />} />
       </Routes>
     </Router>
   );
