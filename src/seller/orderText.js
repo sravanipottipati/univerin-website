@@ -1,4 +1,5 @@
 // Small helpers copied from the seller app, so the web shows orders the same way.
+import { t } from './i18n';
 
 // Full number: UNI-261217-RB001. Short: RB001.
 export const shortOrderNo = (o) =>
@@ -23,16 +24,16 @@ export const ACCEPT_MINUTES = 10;   // sellers must answer within 10 minutes (fo
 
 export function acceptTimer(o, now) {
   const ms = new Date(o.created_at).getTime() + ACCEPT_MINUTES * 60000 - now;
-  if (ms <= 0) return { late: true, text: 'Late' };
+  if (ms <= 0) return { late: true, text: '' };
   const s = Math.floor(ms / 1000);
   return { late: false, urgent: ms < 3 * 60000, text: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` };
 }
 
 export function minutesAgo(o, now) {
   const m = Math.floor((now - new Date(o.created_at).getTime()) / 60000);
-  if (m < 1) return 'Just now';
-  if (m < 60) return `${m} min ago`;
-  if (m < 24 * 60) return `${Math.floor(m / 60)} hr ago`;
+  if (m < 1) return t('Just now');
+  if (m < 60) return t('{n} min ago', { n: m });
+  if (m < 24 * 60) return t('{n} hr ago', { n: Math.floor(m / 60) });
   return new Date(o.created_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 }
 

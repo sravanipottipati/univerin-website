@@ -2,6 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api, logout } from './api';
 import { printSlip, PAPERS, testOrder } from './print';
 import Menu from './Menu';
+import Reports from './Reports';
+import { t, useLang } from './i18n';
+import { LangSwitch } from './Login';
 import Shop from './Shop';
 import { Earnings, Insights, Coupons, Agreement, Notifications, Help } from './More';
 
@@ -11,7 +14,7 @@ import {
 } from './orderText';
 
 // Every page of the seller app. Orders keep running (and ringing) on every page.
-const PAGES = [['orders', 'Orders'], ['menu', 'Menu'], ['shop', 'Shop & timings'], ['earnings', 'Earnings'], ['insights', 'Insights'],
+const PAGES = [['orders', 'Orders'], ['menu', 'Menu'], ['shop', 'Shop & timings'], ['earnings', 'Earnings'], ['reports', 'Reports'], ['insights', 'Insights'],
   ['offers', 'Offers'], ['agreement', 'Agreement'], ['notifications', 'Notifications'], ['help', 'Help']];
 
 const POLL_MS = 10000;
@@ -43,7 +46,27 @@ function ding() {
   } catch { /* no sound on this browser */ }
 }
 
+// A low, long tone for "no internet", different from the new-order ding.
+function alarm() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = ding.ctx || (ding.ctx = new Ctx());
+    if (ctx.state === 'suspended') ctx.resume();
+    [0, 0.6].forEach((at) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 330;
+      g.gain.setValueAtTime(0.25, ctx.currentTime + at);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + at + 0.45);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + at); o.stop(ctx.currentTime + at + 0.5);
+    });
+  } catch { /* no sound on this browser */ }
+}
+
+const ALARM_AFTER_MS = 60000;   // ring when the internet has been gone for a minute
+
 export default function Orders({ onLogout }) {
+  const lang = useLang();
   const [orders, setOrders] = useState(null);
   const [shop, setShop] = useState(null);
   const [tab, setTab] = useState('new');
@@ -55,6 +78,8 @@ export default function Orders({ onLogout }) {
   const [sound, setSound] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
   const [page, setPage] = useState('orders');
+  const [offlineSince, setOfflineSince] = useState(null);
+  const [backOnline, setBackOnline] = useState(false);
   const seen = useRef(null);
 
   const change = (k, v) => setSettings((s) => { const n = { ...s, [k]: v }; keep(SETTINGS, n); return n; });
@@ -64,6 +89,7 @@ export default function Orders({ onLogout }) {
       const [o, s] = await Promise.all([api('/orders/vendor/'), api('/vendors/myshop/')]);
       const list = Array.isArray(o) ? o : o?.orders || [];
       setOrders(list); setShop(s); setOffline(false);
+      setOfflineSince((was) => { if (was && Date.now() - was >= ALARM_AFTER_MS) setBackOnline(true); return null; });
       // A new order since the last look: ring and show it.
       const ids = new Set(list.filter((x) => x.status === 'placed').map((x) => x.id));
       if (seen.current && [...ids].some((id) => !seen.current.has(id))) {
@@ -77,6 +103,7 @@ export default function Orders({ onLogout }) {
     } catch (e) {
       if (e.status === 401) { onLogout(); return; }
       setOffline(true);
+      setOfflineSince((was) => was || Date.now());
     }
   }, [onLogout]);
 
@@ -90,6 +117,30 @@ export default function Orders({ onLogout }) {
   }, [refresh]);
 
   const waiting = (orders || []).filter((o) => o.status === 'placed').length;
+  const downFor = offlineSince ? now - offlineSince : 0;
+  const down = downFor >= ALARM_AFTER_MS;
+
+  // The browser also says when the computer drops off the network: check at once.
+  useEffect(() => {
+    const off = () => setOfflineSince((was) => was || Date.now());
+    const on = () => refresh();
+    window.addEventListener('offline', off); window.addEventListener('online', on);
+    return () => { window.removeEventListener('offline', off); window.removeEventListener('online', on); };
+  }, [refresh]);
+
+  // No internet for a minute: ring a different alarm every 4 seconds until it is back.
+  useEffect(() => {
+    if (!sound || !down) return undefined;
+    alarm();
+    const id = setInterval(alarm, 4000);
+    return () => clearInterval(id);
+  }, [sound, down]);
+
+  useEffect(() => {
+    if (!backOnline) return undefined;
+    const id = setTimeout(() => setBackOnline(false), 8000);
+    return () => clearTimeout(id);
+  }, [backOnline]);
 
   // Ring every 5 seconds while a new order waits, like the seller app.
   useEffect(() => {
@@ -117,13 +168,13 @@ export default function Orders({ onLogout }) {
 
   async function toggleShop() {
     const open = shop?.is_open;
-    if (open && !window.confirm('Close the shop? Buyers cannot order until you open it again.')) return;
+    if (open && !window.confirm(t('Close the shop? Buyers cannot order until you open it again.'))) return;
     try { const d = await api('/vendors/toggle/', { method: 'POST' }); setShop((s) => ({ ...s, is_open: d.is_open })); }
     catch (e) { setError(e.message); }
   }
 
   function signOut() {
-    if (!window.confirm('Log out from this computer?')) return;
+    if (!window.confirm(t('Log out from this computer?'))) return;
     logout(); onLogout();
   }
 
@@ -142,48 +193,51 @@ export default function Orders({ onLogout }) {
         <div className="sw-top-actions">
           {shop && (
             <button className={`sw-pill ${shop.is_open ? 'on' : 'off'}`} onClick={toggleShop} aria-pressed={!!shop.is_open}>
-              {shop.is_open ? '● Shop open' : '○ Shop closed'}
+              {shop.is_open ? `● ${t('Shop open')}` : `○ ${t('Shop closed')}`}
             </button>
           )}
           {!sound
-            ? <button className="sw-btn sw-btn-warn" onClick={turnOnSound}>🔔 Turn on order sound</button>
-            : <span className="sw-pill on">🔔 Sound on</span>}
-          <button className="sw-btn" onClick={() => setShowSetup((x) => !x)}>🖨 Printer</button>
-          <button className="sw-btn" onClick={signOut}>Log out</button>
+            ? <button className="sw-btn sw-btn-warn" onClick={turnOnSound}>🔔 {t('Turn on order sound')}</button>
+            : <span className="sw-pill on">🔔 {t('Sound on')}</span>}
+          <button className="sw-btn" onClick={() => setShowSetup((x) => !x)}>🖨 {t('Printer')}</button>
+          <button className="sw-btn" onClick={signOut}>{t('Log out')}</button>
         </div>
       </header>
 
       <nav className="sw-pages" aria-label="Pages">
         {PAGES.map(([k, l]) => (
           <button key={k} className={`sw-page-tab ${page === k ? 'on' : ''}`} aria-current={page === k} onClick={() => setPage(k)}>
-            {l}{k === 'orders' && waiting ? <span className="sw-count">{waiting}</span> : null}
+            {t(l)}{k === 'orders' && waiting ? <span className="sw-count">{waiting}</span> : null}
           </button>
         ))}
       </nav>
       {page !== 'orders' && waiting > 0 && (
-        <button className="sw-banner sw-banner-hot" onClick={() => { setPage('orders'); setTab('new'); }}>🔔 {waiting} new order{waiting > 1 ? 's' : ''} waiting. Click to open.</button>
+        <button className="sw-banner sw-banner-hot" onClick={() => { setPage('orders'); setTab('new'); }}>🔔 {t('{n} new order(s) waiting. Click to open.', { n: waiting })}</button>
       )}
-      {!sound && <div className="sw-banner">Click <b>Turn on order sound</b> once, so this page can ring for new orders. Keep this page open.</div>}
-      {offline && <div className="sw-banner sw-banner-bad">No connection to UNIVERIN. Trying again… New orders will appear when it connects.</div>}
+      {!sound && <div className="sw-banner">{t('Click "Turn on order sound" once, so this page can ring for new orders. Keep this page open.')}</div>}
+      {down ? <div className="sw-banner sw-banner-alarm" role="alert">⚠ {t('NO INTERNET for {n} minute(s). You may be missing orders. Check the internet or use the seller app on your phone.', { n: Math.floor(downFor / 60000) })}</div>
+        : offline && <div className="sw-banner sw-banner-bad">{t('No connection to UNIVERIN. Trying again… New orders will appear when it connects.')}</div>}
+      {backOnline && <div className="sw-banner sw-banner-good" role="status">✓ {t('Internet is back.')}</div>}
       {error && <div className="sw-banner sw-banner-bad" role="alert">{error} <button className="sw-link" onClick={() => setError('')}>OK</button></div>}
 
       {showSetup && (
         <section className="sw-setup">
-          <h2>Printer</h2>
-          <p className="sw-muted">Any printer connected to this computer works. Choose your paper, then try a test print.</p>
+          <h2>{t('Printer')}</h2>
+          <p className="sw-muted">{t('Any printer connected to this computer works. Choose your paper, then try a test print.')}</p>
           <div className="sw-row">
-            <label className="sw-label" htmlFor="sw-paper">Paper</label>
+            <label className="sw-label" htmlFor="sw-paper">{t('Paper')}</label>
             <select id="sw-paper" className="sw-input" value={settings.paper} onChange={(e) => change('paper', e.target.value)}>
               {Object.entries(PAPERS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
-            <button className="sw-btn" onClick={() => printSlip(testOrder(), { paper: settings.paper })}>Test print</button>
+            <button className="sw-btn" onClick={() => printSlip(testOrder(), { paper: settings.paper })}>{t('Test print')}</button>
           </div>
+          <div className="sw-row"><span className="sw-label" style={{ margin: 0 }}>{t('Language')}</span><LangSwitch lang={lang} /></div>
           <label className="sw-check">
             <input type="checkbox" checked={!!settings.autoPrint} onChange={(e) => change('autoPrint', e.target.checked)} />
-            Open the print window by itself when I accept an order
+            {t('Open the print window by itself when I accept an order')}
           </label>
           <details>
-            <summary>Print without the print window (Chrome)</summary>
+            <summary>{t('Print without the print window (Chrome)')}</summary>
             <ol className="sw-muted">
               <li>Set your thermal printer as the <b>default printer</b> on this computer.</li>
               <li>Make a new Chrome shortcut on the desktop. In its <b>Target</b> (Windows) add at the end: <code> --kiosk-printing</code></li>
@@ -200,15 +254,15 @@ export default function Orders({ onLogout }) {
           return (
             <button key={x.key} className={`sw-tab ${tab === x.key ? 'on' : ''} ${x.key === 'new' && n ? 'hot' : ''}`}
               onClick={() => setTab(x.key)} aria-current={tab === x.key}>
-              {x.label} <span>{n}</span>
+              {t(x.label)} <span>{n}</span>
             </button>
           );
         })}
-        <input className="sw-input sw-find" placeholder="Search order or item" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Search orders" />
+        <input className="sw-input sw-find" placeholder={t('Search order or item')} value={find} onChange={(e) => setFind(e.target.value)} aria-label="Search orders" />
       </nav>
 
-      {orders === null ? <p className="sw-empty">Loading orders…</p>
-        : shown.length === 0 ? <p className="sw-empty">{tab === 'new' ? 'No new orders. This page rings when one comes.' : 'No orders here.'}</p>
+      {orders === null ? <p className="sw-empty">{t('Loading orders…')}</p>
+        : shown.length === 0 ? <p className="sw-empty">{tab === 'new' ? t('No new orders. This page rings when one comes.') : t('No orders here.')}</p>
           : (
             <div className="sw-grid">
               {shown.map((o) => (
@@ -221,6 +275,7 @@ export default function Orders({ onLogout }) {
       {page === 'menu' && <Menu shop={shop} />}
       {page === 'shop' && shop && <Shop key={shop.id} shop={shop} onSaved={refresh} />}
       {page === 'earnings' && <Earnings />}
+      {page === 'reports' && <Reports orders={orders} shop={shop} />}
       {page === 'insights' && <Insights />}
       {page === 'offers' && <Coupons />}
       {page === 'agreement' && <Agreement />}
@@ -257,13 +312,13 @@ function OrderCard({ o, now, onChanged, onError, onPrint, autoPrint }) {
   return (
     <article className={`sw-card ${timer && (timer.late || timer.urgent) ? 'hot' : ''}`}>
       {timer && <div className={`sw-timer ${timer.late || timer.urgent ? 'hot' : ''}`}>
-        ⏱ {timer.late ? 'Accept now, the buyer is waiting' : `Accept within ${timer.text}`}</div>}
+        ⏱ {timer.late ? t('Accept now, the buyer is waiting') : t('Accept within {n}', { n: timer.text })}</div>}
       <div className="sw-card-head">
         <div>
           <div className="sw-no">#{shortOrderNo(o)}</div>
           <div className="sw-muted">{[o.buyer_name, minutesAgo(o, now)].filter(Boolean).join(' · ')}</div>
         </div>
-        <button className="sw-btn" onClick={() => onPrint(o)} title="Print the order slip">🖨 Print</button>
+        <button className="sw-btn" onClick={() => onPrint(o)} title={t('Print the order slip')}>🖨 {t('Print')}</button>
       </div>
 
       <ul className="sw-items">
@@ -281,48 +336,48 @@ function OrderCard({ o, now, onChanged, onError, onPrint, autoPrint }) {
       {o.instructions && <div className="sw-note">📝 {o.instructions}</div>}
 
       <div className="sw-total">
-        <span>{count} item{count === 1 ? '' : 's'}</span>
-        <span className={o.payment_mode === 'online' ? 'sw-paid' : 'sw-cod'}>{o.payment_mode === 'online' ? 'Paid online' : 'Cash on delivery'}</span>
+        <span>{t('{n} item(s)', { n: count })}</span>
+        <span className={o.payment_mode === 'online' ? 'sw-paid' : 'sw-cod'}>{o.payment_mode === 'online' ? t('Paid online') : t('Cash on delivery')}</span>
         <b>{money(o.subtotal)}</b>
       </div>
-      {o.status === 'delivered' && o.earning?.you_get != null && <div className="sw-earned">You earned {money(o.earning.you_get)}</div>}
+      {o.status === 'delivered' && o.earning?.you_get != null && <div className="sw-earned">{t('You earned {n}', { n: money(o.earning.you_get) })}</div>}
 
-      {inKitchen && o.pickup_code && <div className="sw-muted">Pickup code for the delivery partner: <b>{o.pickup_code}</b></div>}
+      {inKitchen && o.pickup_code && <div className="sw-muted">{t('Pickup code for the delivery partner:')} <b>{o.pickup_code}</b></div>}
       {inKitchen && (o.food_ready_at
-        ? <div className="sw-ready done">✓ Food is ready. Waiting for pickup</div>
+        ? <div className="sw-ready done">✓ {t('Food is ready. Waiting for pickup')}</div>
         : left !== null && (
-          <div className="sw-ready">🔥 {left === 0 ? 'Food ready now' : `Food ready in ${left} min`}
-            <button className="sw-link" disabled={busy} onClick={() => send('prep-time', { add: 5 })}>+5 min</button>
+          <div className="sw-ready">🔥 {left === 0 ? t('Food ready now') : t('Food ready in {n} min', { n: left })}
+            <button className="sw-link" disabled={busy} onClick={() => send('prep-time', { add: 5 })}>{t('+5 min')}</button>
           </div>
         ))}
-      {inKitchen && !o.delivery_partner && <div className="sw-muted">🛵 Finding a delivery partner…</div>}
+      {inKitchen && !o.delivery_partner && <div className="sw-muted">🛵 {t('Finding a delivery partner…')}</div>}
       {o.delivery_partner && (inKitchen || o.status === 'dispatched') && (
-        <div className="sw-partner">🛵 {o.status === 'dispatched' ? 'On the way with' : 'Coming to pick up:'} <b>{o.partner_name || 'Delivery partner'}</b>
+        <div className="sw-partner">🛵 {o.status === 'dispatched' ? t('On the way with') : t('Coming to pick up:')} <b>{o.partner_name || 'Delivery partner'}</b>
           {o.partner_phone && <> · <a href={`tel:${o.partner_phone}`}>{o.partner_phone}</a></>}</div>
       )}
 
       {isNew && (
         <div className="sw-actions">
           <div className="sw-prep" role="radiogroup" aria-label="Preparation time">
-            <span className="sw-muted">Ready in</span>
+            <span className="sw-muted">{t('Ready in')}</span>
             {choices.map((m) => (
-              <button key={m} className={`sw-chip ${prep === m ? 'on' : ''}`} role="radio" aria-checked={prep === m} onClick={() => setPrep(m)}>{m} min</button>
+              <button key={m} className={`sw-chip ${prep === m ? 'on' : ''}`} role="radio" aria-checked={prep === m} onClick={() => setPrep(m)}>{t('{n} min', { n: m })}</button>
             ))}
           </div>
-          <button className="sw-btn sw-btn-go" disabled={busy} onClick={accept}>{busy ? 'Please wait…' : 'Accept and start cooking'}</button>
+          <button className="sw-btn sw-btn-go" disabled={busy} onClick={accept}>{busy ? t('Please wait…') : t('Accept and start cooking')}</button>
           {!rejecting
-            ? <button className="sw-btn sw-btn-bad" disabled={busy} onClick={() => setRejecting(true)}>Reject</button>
+            ? <button className="sw-btn sw-btn-bad" disabled={busy} onClick={() => setRejecting(true)}>{t('Reject')}</button>
             : (
               <div className="sw-reasons">
-                <div className="sw-muted">Why are you rejecting? The buyer sees this.</div>
-                {REASONS.map((r) => <button key={r} className="sw-btn" disabled={busy} onClick={() => reject(r)}>{r}</button>)}
-                <button className="sw-link" onClick={() => setRejecting(false)}>Keep the order</button>
+                <div className="sw-muted">{t('Why are you rejecting? The buyer sees this.')}</div>
+                {REASONS.map((r) => <button key={r} className="sw-btn" disabled={busy} onClick={() => reject(r)}>{t(r)}</button>)}
+                <button className="sw-link" onClick={() => setRejecting(false)}>{t('Keep the order')}</button>
               </div>
             )}
         </div>
       )}
       {inKitchen && !o.food_ready_at && (
-        <button className="sw-btn sw-btn-main" disabled={busy} onClick={() => window.confirm('Is the food packed and ready for pickup?') && send('food-ready', {})}>Food ready</button>
+        <button className="sw-btn sw-btn-main" disabled={busy} onClick={() => window.confirm(t('Is the food packed and ready for pickup?')) && send('food-ready', {})}>{t('Food ready')}</button>
       )}
     </article>
   );

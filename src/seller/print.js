@@ -78,6 +78,10 @@ export function slipHtml(o, { reprint = false, paper = '80' } = {}) {
 
 // Prints in a hidden frame, so the seller stays on the orders page.
 export function printSlip(order, options) {
+  return printHtml(slipHtml(order, options));
+}
+
+export function printHtml(html) {
   return new Promise((resolve) => {
     const frame = document.createElement('iframe');
     frame.setAttribute('aria-hidden', 'true');
@@ -85,7 +89,7 @@ export function printSlip(order, options) {
     document.body.appendChild(frame);
     const done = () => { setTimeout(() => frame.remove(), 1000); resolve(); };
     const doc = frame.contentDocument;
-    doc.open(); doc.write(slipHtml(order, options)); doc.close();
+    doc.open(); doc.write(html); doc.close();
     setTimeout(() => {
       try {
         frame.contentWindow.addEventListener('afterprint', done, { once: true });

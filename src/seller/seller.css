@@ -156,3 +156,13 @@ ol.sw-list { counter-reset: n; }
 .sw-notes li.new { border-left: 4px solid var(--blue); }
 .sw-faq { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 @media (max-width: 600px) { .sw-pages, .sw-page { padding-left: 12px; padding-right: 12px; } .sw-banner-hot { width: calc(100% - 24px); } }
+
+/* Language switch, internet alarm */
+.sw-lang { display: inline-flex; border: 1px solid #C9D2E3; border-radius: 999px; overflow: hidden; background: #fff; }
+.sw-lang button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: none; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.sw-lang button.on { background: var(--blue); color: #fff; }
+.sw-login-card .sw-lang { float: right; }
+.sw-banner-alarm { background: #B91C1C; color: #fff; font-weight: 700; font-size: 16px; animation: sw-blink 1s steps(2) infinite; }
+.sw-banner-good { background: var(--green-bg); color: var(--green); font-weight: 600; }
+@keyframes sw-blink { 50% { background: #7F1D1D; } }
+@media (prefers-reduced-motion: reduce) { .sw-banner-alarm { animation: none; } }
