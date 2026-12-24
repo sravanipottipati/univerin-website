@@ -3,6 +3,7 @@ import { api, logout } from './api';
 import { printSlip, PAPERS, testOrder } from './print';
 import Menu from './Menu';
 import Reports from './Reports';
+import Kitchen from './Kitchen';
 import { t, useLang } from './i18n';
 import { LangSwitch } from './Login';
 import Shop from './Shop';
@@ -17,7 +18,9 @@ import {
 const PAGES = [['orders', 'Orders'], ['menu', 'Menu'], ['shop', 'Shop & timings'], ['earnings', 'Earnings'], ['reports', 'Reports'], ['insights', 'Insights'],
   ['offers', 'Offers'], ['agreement', 'Agreement'], ['notifications', 'Notifications'], ['help', 'Help']];
 
-const POLL_MS = 10000;
+const POLL_MS = 10000;   // full list, when the server has no quick check
+const PULSE_MS = 3000;   // quick check for changes
+const FULL_MS = 30000;   // full list at least this often
 const SETTINGS = 'univerin_seller_settings';
 const PRINTED = 'univerin_seller_printed';
 
@@ -107,14 +110,33 @@ export default function Orders({ onLogout }) {
     }
   }, [onLogout]);
 
+  // Every 3 seconds a tiny check asks whether anything changed; the full list loads only then
+  // (and every 30 seconds anyway). If the server does not have the check yet, the full list loads every 10 seconds.
+  const pulse = useRef({ last: null, missing: false, at: 0 });
+  const check = useCallback(async () => {
+    const p = pulse.current;
+    if (p.missing) { if (Date.now() - p.at >= POLL_MS) { p.at = Date.now(); refresh(); } return; }
+    try {
+      const d = await api('/orders/vendor/pulse/');
+      const key = `${d.count}|${d.placed}|${d.changed}`;
+      // After a connection problem, load the full list once so the warning clears.
+      if (p.bad || key !== p.last || Date.now() - p.at >= FULL_MS) { p.bad = false; p.last = key; p.at = Date.now(); refresh(); }
+    } catch (e) {
+      if (e.status === 404) { p.missing = true; return; }
+      if (e.status === 401) { onLogout(); return; }
+      p.bad = true; setOffline(true); setOfflineSince((was) => was || Date.now());
+    }
+  }, [refresh, onLogout]);
+
   useEffect(() => {
     refresh();
-    const poll = setInterval(refresh, POLL_MS);
+    pulse.current.at = Date.now();
+    const poll = setInterval(check, PULSE_MS);
     const tick = setInterval(() => setNow(Date.now()), 1000);
     const back = () => { if (!document.hidden) refresh(); };
     document.addEventListener('visibilitychange', back);
     return () => { clearInterval(poll); clearInterval(tick); document.removeEventListener('visibilitychange', back); };
-  }, [refresh]);
+  }, [refresh, check]);
 
   const waiting = (orders || []).filter((o) => o.status === 'placed').length;
   const downFor = offlineSince ? now - offlineSince : 0;
@@ -178,6 +200,10 @@ export default function Orders({ onLogout }) {
     logout(); onLogout();
   }
 
+  if (page === 'kitchen') {
+    return <Kitchen orders={orders} now={now} onChanged={refresh} onExit={() => setPage('orders')} />;
+  }
+
   const current = TABS.find((x) => x.key === tab);
   const q = find.trim().toLowerCase();
   const shown = (orders || []).filter((o) => current.statuses.includes(o.status))
@@ -199,6 +225,7 @@ export default function Orders({ onLogout }) {
           {!sound
             ? <button className="sw-btn sw-btn-warn" onClick={turnOnSound}>🔔 {t('Turn on order sound')}</button>
             : <span className="sw-pill on">🔔 {t('Sound on')}</span>}
+          <button className="sw-btn" onClick={() => setPage('kitchen')} title={t('Full screen for a TV or tablet in the kitchen')}>🍳 {t('Kitchen screen')}</button>
           <button className="sw-btn" onClick={() => setShowSetup((x) => !x)}>🖨 {t('Printer')}</button>
           <button className="sw-btn" onClick={signOut}>{t('Log out')}</button>
         </div>

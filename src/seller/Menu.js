@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api } from './api';
+import { t } from './i18n';
 import { money } from './orderText';
 
 // The seller's menu, the same as "My Menu" in the seller app: search, In stock on/off, add, edit, delete.
@@ -60,44 +61,44 @@ export default function Menu({ shop }) {
   return (
     <section className="sw-page">
       <div className="sw-page-head">
-        <div><h2>My Menu</h2><p className="sw-muted">{items ? `${items.length} items · ${inStock} in stock` : 'Loading…'}</p></div>
-        <button className="sw-btn sw-btn-main" onClick={() => setEditing('new')}>+ Add item</button>
+        <div><h2>{t('My Menu')}</h2><p className="sw-muted">{items ? t('{n} items · {m} in stock', { n: items.length, m: inStock }) : t('Loading…')}</p></div>
+        <button className="sw-btn sw-btn-main" onClick={() => setEditing('new')}>{t('+ Add item')}</button>
       </div>
       {error && <div className="sw-banner sw-banner-bad" role="alert">{error} <button className="sw-link" onClick={() => setError('')}>OK</button></div>}
       <div className="sw-filters">
-        <input className="sw-input" placeholder="Search your items" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Search items" />
-        <select className="sw-input" value={stock} onChange={(e) => setStock(e.target.value)} aria-label="Stock">
-          <option value="all">All</option><option value="in">In stock</option><option value="out">Out of stock</option>
+        <input className="sw-input" placeholder={t('Search your items')} value={find} onChange={(e) => setFind(e.target.value)} aria-label={t('Search items')} />
+        <select className="sw-input" value={stock} onChange={(e) => setStock(e.target.value)} aria-label={t('Stock')}>
+          <option value="all">{t('All')}</option><option value="in">{t('In stock')}</option><option value="out">{t('Out of stock')}</option>
         </select>
-        <select className="sw-input" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">
-          <option value="">All categories</option>{cats.map((c) => <option key={c}>{c}</option>)}
+        <select className="sw-input" value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('Category')}>
+          <option value="">{t('All categories')}</option>{cats.map((c) => <option key={c}>{c}</option>)}
         </select>
       </div>
-      {items && shown.length === 0 && <p className="sw-empty">No items here.</p>}
+      {items && shown.length === 0 && <p className="sw-empty">{t('No items here.')}</p>}
       <div className="sw-menu">
         {shown.map((p) => {
           const pr = priceOf(p);
           return (
             <article key={p.id} className={`sw-dish ${p.is_available ? '' : 'out'}`}>
-              {p.image_url ? <img src={p.image_url} alt="" /> : <div className="sw-noimg">No photo</div>}
+              {p.image_url ? <img src={p.image_url} alt="" /> : <div className="sw-noimg">{t('No photo')}</div>}
               <div className="sw-dish-body">
                 <div className="sw-item"><span className="sw-dot" style={{ background: DOT[p.food_type] || '#15803D' }} />{p.name}</div>
                 <div className="sw-muted">{[p.category, p.subcategory].filter(Boolean).join(' › ')}</div>
-                <div><b>{pr.from ? `From ${money(pr.price)}` : money(pr.price)}</b>{pr.mrp ? <s className="sw-muted"> {money(pr.mrp)}</s> : null}</div>
+                <div><b>{pr.from ? t('From {n}', { n: money(pr.price) }) : money(pr.price)}</b>{pr.mrp ? <s className="sw-muted"> {money(pr.mrp)}</s> : null}</div>
                 <div className="sw-badges">
-                  {(p.variants || []).length > 0 && <span>{p.variants.length} sizes: {p.variants.map((v) => v.name).join(' · ')}</span>}
-                  <span className={p.prep_minutes == null ? 'warn' : 'ok'}>⏱ {p.prep_minutes == null ? 'Prep time not set' : p.prep_minutes === 0 ? 'Ready now' : `${p.prep_minutes} min`}</span>
-                  {(p.combo_items || []).length > 0 && <span>Combo</span>}
-                  {(p.customisations || []).length > 0 && <span>Customisable</span>}
-                  {p.is_draft && <span>Draft</span>}
+                  {(p.variants || []).length > 0 && <span>{t('{n} sizes', { n: p.variants.length })}: {p.variants.map((v) => v.name).join(' · ')}</span>}
+                  <span className={p.prep_minutes == null ? 'warn' : 'ok'}>⏱ {p.prep_minutes == null ? t('Prep time not set') : p.prep_minutes === 0 ? t('Ready now') : t('{n} min', { n: p.prep_minutes })}</span>
+                  {(p.combo_items || []).length > 0 && <span>{t('Combo')}</span>}
+                  {(p.customisations || []).length > 0 && <span>{t('Customisable')}</span>}
+                  {p.is_draft && <span>{t('Draft')}</span>}
                 </div>
               </div>
               <div className="sw-dish-foot">
                 <label className="sw-check"><input type="checkbox" checked={!!p.is_available} onChange={() => toggle(p)} />
-                  <span className={p.is_available ? 'sw-paid' : 'sw-bad'}>{p.is_available ? 'In stock' : 'Out of stock'}</span></label>
+                  <span className={p.is_available ? 'sw-paid' : 'sw-bad'}>{p.is_available ? t('In stock') : t('Out of stock')}</span></label>
                 <span>
-                  <button className="sw-btn" onClick={() => setEditing(p)}>Edit</button>{' '}
-                  <button className="sw-btn sw-btn-bad" onClick={() => remove(p)} aria-label={`Delete ${p.name}`}>Delete</button>
+                  <button className="sw-btn" onClick={() => setEditing(p)}>{t('Edit')}</button>{' '}
+                  <button className="sw-btn sw-btn-bad" onClick={() => remove(p)} aria-label={`Delete ${p.name}`}>{t('Delete')}</button>
                 </span>
               </div>
             </article>
@@ -211,84 +212,84 @@ function ItemForm({ shop, product, onClose, onSaved }) {
   return (
     <section className="sw-page">
       <div className="sw-page-head">
-        <h2>{p ? `Edit ${p.name}` : 'Add an item'}</h2>
-        <button className="sw-btn" onClick={() => window.confirm('Close without saving?') && onClose()}>← Back to menu</button>
+        <h2>{p ? `${t('Edit')}: ${p.name}` : t('Add an item')}</h2>
+        <button className="sw-btn" onClick={() => window.confirm('Close without saving?') && onClose()}>{t('← Back to menu')}</button>
       </div>
       <form className="sw-form" onSubmit={save}>
         <div className="sw-photo">
-          {preview ? <img src={preview} alt="" /> : <div className="sw-noimg">No photo</div>}
-          <label className="sw-btn">{preview ? 'Change photo' : 'Add photo'}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick} hidden /></label>
+          {preview ? <img src={preview} alt="" /> : <div className="sw-noimg">{t('No photo')}</div>}
+          <label className="sw-btn">{preview ? t('Change photo') : t('Add photo')}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick} hidden /></label>
         </div>
-        <Field label="Item name *"><input className="sw-input" maxLength={200} value={f.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Chicken Dum Biryani" /></Field>
+        <Field label={t('Item name *')}><input className="sw-input" maxLength={200} value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={t('e.g. Chicken Dum Biryani')} /></Field>
         <div className="sw-two">
-          <Field label="Main category *">
-            <input className="sw-input" list="sw-cats" value={f.category} onChange={(e) => setF((o) => ({ ...o, category: e.target.value, subcategory: '' }))} placeholder="Choose or type" />
+          <Field label={t('Main category *')}>
+            <input className="sw-input" list="sw-cats" value={f.category} onChange={(e) => setF((o) => ({ ...o, category: e.target.value, subcategory: '' }))} placeholder={t('Choose or type')} />
             <datalist id="sw-cats">{Object.keys(master).map((c) => <option key={c} value={c} />)}</datalist>
           </Field>
-          <Field label="Subcategory *">
-            <input className="sw-input" list="sw-subs" value={f.subcategory} disabled={!f.category} onChange={(e) => set('subcategory', e.target.value)} placeholder="Choose or type" />
+          <Field label={t('Subcategory *')}>
+            <input className="sw-input" list="sw-subs" value={f.subcategory} disabled={!f.category} onChange={(e) => set('subcategory', e.target.value)} placeholder={t('Choose or type')} />
             <datalist id="sw-subs">{subs.map((c) => <option key={c} value={c} />)}</datalist>
           </Field>
         </div>
-        <Field label="Single item or combo">
+        <Field label={t('Single item or combo')}>
           <div className="sw-chips">
-            <button type="button" className={`sw-chip ${!isCombo ? 'on' : ''}`} onClick={() => setIsCombo(false)}>Single item</button>
-            <button type="button" className={`sw-chip ${isCombo ? 'on' : ''}`} onClick={() => setIsCombo(true)}>Combo</button>
+            <button type="button" className={`sw-chip ${!isCombo ? 'on' : ''}`} onClick={() => setIsCombo(false)}>{t('Single item')}</button>
+            <button type="button" className={`sw-chip ${isCombo ? 'on' : ''}`} onClick={() => setIsCombo(true)}>{t('Combo')}</button>
           </div>
         </Field>
         {isCombo && (
           <div className="sw-box">
-            <b>Items inside the combo *</b><span className="sw-muted"> How many and what, e.g. 1 Chicken Biryani, 2 Coke.</span>
+            <b>{t('Items inside the combo *')}</b><span className="sw-muted"> How many and what, e.g. 1 Chicken Biryani, 2 Coke.</span>
             {combo.map((c, i) => (
               <div key={i} className="sw-line">
-                <input className="sw-input" style={{ width: 70 }} inputMode="numeric" aria-label="How many" value={c.qty} onChange={(e) => setLine(i, 'qty', e.target.value.replace(/\D/g, ''))} />
-                <input className="sw-input" maxLength={60} aria-label="Item" value={c.name} onChange={(e) => setLine(i, 'name', e.target.value)} placeholder={i ? 'e.g. Coke' : 'e.g. Chicken Biryani'} />
-                <button type="button" className="sw-link" onClick={() => setCombo((all) => (all.length > 1 ? all.filter((_, n) => n !== i) : all))} aria-label="Remove">✕</button>
+                <input className="sw-input" style={{ width: 70 }} inputMode="numeric" aria-label={t('How many')} value={c.qty} onChange={(e) => setLine(i, 'qty', e.target.value.replace(/\D/g, ''))} />
+                <input className="sw-input" maxLength={60} aria-label={t('Item')} value={c.name} onChange={(e) => setLine(i, 'name', e.target.value)} placeholder={i ? 'e.g. Coke' : 'e.g. Chicken Biryani'} />
+                <button type="button" className="sw-link" onClick={() => setCombo((all) => (all.length > 1 ? all.filter((_, n) => n !== i) : all))} aria-label={t('Remove')}>✕</button>
               </div>
             ))}
-            {combo.length < 20 && <button type="button" className="sw-link" onClick={() => setCombo((all) => [...all, { qty: '1', name: '' }])}>+ Add an item</button>}
+            {combo.length < 20 && <button type="button" className="sw-link" onClick={() => setCombo((all) => [...all, { qty: '1', name: '' }])}>{t('+ Add an item')}</button>}
           </div>
         )}
         <div className="sw-two">
-          <Field label="Food type *">
-            <div className="sw-chips">{FOOD.map(([k, l]) => <button type="button" key={k} className={`sw-chip ${f.food_type === k ? 'on' : ''}`} onClick={() => set('food_type', k)}>{l}</button>)}</div>
+          <Field label={t('Food type *')}>
+            <div className="sw-chips">{FOOD.map(([k, l]) => <button type="button" key={k} className={`sw-chip ${f.food_type === k ? 'on' : ''}`} onClick={() => set('food_type', k)}>{t(l)}</button>)}</div>
           </Field>
-          {needsCuisine && <Field label="Cuisine *">
-            <input className="sw-input" list="sw-cuis" value={f.cuisine} onChange={(e) => set('cuisine', e.target.value)} placeholder="Choose or type" />
+          {needsCuisine && <Field label={t('Cuisine *')}>
+            <input className="sw-input" list="sw-cuis" value={f.cuisine} onChange={(e) => set('cuisine', e.target.value)} placeholder={t('Choose or type')} />
             <datalist id="sw-cuis">{CUISINES.map((c) => <option key={c} value={c} />)}</datalist>
           </Field>}
         </div>
         <div className="sw-box">
-          <b>Price *</b><span className="sw-muted"> Offer price is optional. Add sizes like Half and Full if you need them.</span>
+          <b>{t('Price *')}</b><span className="sw-muted"> Offer price is optional. Add sizes like Half and Full if you need them.</span>
           {rows.map((r, i) => (
             <div key={r.id || i} className="sw-line">
-              {many && <input className="sw-input" placeholder="Size, e.g. Half" aria-label="Size name" maxLength={100} value={r.name} onChange={(e) => setRow(i, 'name', e.target.value)} />}
-              <input className="sw-input" inputMode="decimal" placeholder="Regular ₹" aria-label="Regular price" value={r.regular} onChange={(e) => setRow(i, 'regular', e.target.value.replace(/[^0-9.]/g, ''))} />
-              <input className="sw-input" inputMode="decimal" placeholder="Offer ₹" aria-label="Offer price" value={r.offer} onChange={(e) => setRow(i, 'offer', e.target.value.replace(/[^0-9.]/g, ''))} />
+              {many && <input className="sw-input" placeholder={t('Size, e.g. Half')} aria-label={t('Size name')} maxLength={100} value={r.name} onChange={(e) => setRow(i, 'name', e.target.value)} />}
+              <input className="sw-input" inputMode="decimal" placeholder={t('Regular ₹')} aria-label={t('Regular price')} value={r.regular} onChange={(e) => setRow(i, 'regular', e.target.value.replace(/[^0-9.]/g, ''))} />
+              <input className="sw-input" inputMode="decimal" placeholder={t('Offer ₹')} aria-label={t('Offer price')} value={r.offer} onChange={(e) => setRow(i, 'offer', e.target.value.replace(/[^0-9.]/g, ''))} />
               {many && <label className="sw-check"><input type="checkbox" checked={r.available} onChange={(e) => setRow(i, 'available', e.target.checked)} /> Available</label>}
-              {rows.length > 1 && <button type="button" className="sw-link" aria-label="Remove this size" onClick={() => { if (r.id) setDeleted((d) => [...d, r.id]); setRows((all) => all.filter((_, n) => n !== i)); }}>✕</button>}
+              {rows.length > 1 && <button type="button" className="sw-link" aria-label={t('Remove this size')} onClick={() => { if (r.id) setDeleted((d) => [...d, r.id]); setRows((all) => all.filter((_, n) => n !== i)); }}>✕</button>}
             </div>
           ))}
-          {rows.length < 10 && <button type="button" className="sw-link" onClick={() => setRows((all) => [...all, { name: '', regular: '', offer: '', available: true }])}>+ Add a size (Half, Full…)</button>}
+          {rows.length < 10 && <button type="button" className="sw-link" onClick={() => setRows((all) => [...all, { name: '', regular: '', offer: '', available: true }])}>{t('+ Add a size (Half, Full…)')}</button>}
         </div>
-        {(p?.customisations || []).length > 0 && <p className="sw-muted">This item has extras (customisation). They stay as they are; change them in the seller app.</p>}
-        <Field label="Description (optional)"><textarea className="sw-input" rows={2} maxLength={500} value={f.description} onChange={(e) => set('description', e.target.value)} placeholder="e.g. Spicy Andhra style" /></Field>
+        {(p?.customisations || []).length > 0 && <p className="sw-muted">{t('This item has extras (customisation). They stay as they are; change them in the seller app.')}</p>}
+        <Field label={t('Description (optional)')}><textarea className="sw-input" rows={2} maxLength={500} value={f.description} onChange={(e) => set('description', e.target.value)} placeholder={t('e.g. Spicy Andhra style')} /></Field>
         {gstRegistered && <Field label="GST">
           <div className="sw-chips">{GST.map((g) => <button type="button" key={g} className={`sw-chip ${f.gst === g ? 'on' : ''}`} onClick={() => set('gst', g)}>{g}%</button>)}</div>
         </Field>}
-        <Field label="Preparation time *">
-          <div className="sw-chips">{preps.map((m) => <button type="button" key={m} className={`sw-chip ${f.prep === m ? 'on' : ''}`} onClick={() => set('prep', m)}>{m === 0 ? 'Readily available' : `${m} min`}</button>)}</div>
+        <Field label={t('Preparation time *')}>
+          <div className="sw-chips">{preps.map((m) => <button type="button" key={m} className={`sw-chip ${f.prep === m ? 'on' : ''}`} onClick={() => set('prep', m)}>{m === 0 ? t('Readily available') : t('{n} min', { n: m })}</button>)}</div>
         </Field>
-        <Field label="Availability *">
+        <Field label={t('Availability *')}>
           <div className="sw-chips">
-            <button type="button" className={`sw-chip ${f.available ? 'on' : ''}`} onClick={() => set('available', true)}>Available</button>
-            <button type="button" className={`sw-chip ${!f.available ? 'on' : ''}`} onClick={() => set('available', false)}>Unavailable</button>
+            <button type="button" className={`sw-chip ${f.available ? 'on' : ''}`} onClick={() => set('available', true)}>{t('Available')}</button>
+            <button type="button" className={`sw-chip ${!f.available ? 'on' : ''}`} onClick={() => set('available', false)}>{t('Unavailable')}</button>
           </div>
         </Field>
         {error && <p className="sw-error" role="alert">{error}</p>}
         <div className="sw-form-foot">
-          <button type="button" className="sw-btn" disabled={busy} onClick={() => window.confirm('Close without saving?') && onClose()}>Cancel</button>
-          <button className="sw-btn sw-btn-main" disabled={busy}>{busy ? 'Saving…' : p ? 'Save changes' : 'Add item'}</button>
+          <button type="button" className="sw-btn" disabled={busy} onClick={() => window.confirm('Close without saving?') && onClose()}>{t('Cancel')}</button>
+          <button className="sw-btn sw-btn-main" disabled={busy}>{busy ? t('Saving…') : p ? t('Save changes') : t('Add item')}</button>
         </div>
       </form>
     </section>

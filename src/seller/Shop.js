@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from './api';
+import { t } from './i18n';
 import { Field } from './Menu';
 
 // Shop details and timings, as in "Edit shop" in the seller app.
@@ -45,53 +46,53 @@ export default function Shop({ shop, onSaved }) {
 
   return (
     <section className="sw-page">
-      <div className="sw-page-head"><h2>Shop details and timings</h2></div>
+      <div className="sw-page-head"><h2>{t('Shop details and timings')}</h2></div>
       <form className="sw-form" onSubmit={save}>
         <div className="sw-two">
-          <Field label="Shop name *"><input className="sw-input" maxLength={200} value={f.shop_name} onChange={(e) => set('shop_name', e.target.value)} /></Field>
-          <Field label="Owner name *"><input className="sw-input" maxLength={100} value={f.owner_name} onChange={(e) => set('owner_name', e.target.value)} /></Field>
-          <Field label="Shop phone"><input className="sw-input" inputMode="tel" maxLength={15} value={f.phone_number} onChange={(e) => set('phone_number', e.target.value)} /></Field>
-          <Field label="Town"><input className="sw-input" maxLength={100} value={f.town} onChange={(e) => set('town', e.target.value)} /></Field>
+          <Field label={t('Shop name *')}><input className="sw-input" maxLength={200} value={f.shop_name} onChange={(e) => set('shop_name', e.target.value)} /></Field>
+          <Field label={t('Owner name *')}><input className="sw-input" maxLength={100} value={f.owner_name} onChange={(e) => set('owner_name', e.target.value)} /></Field>
+          <Field label={t('Shop phone')}><input className="sw-input" inputMode="tel" maxLength={15} value={f.phone_number} onChange={(e) => set('phone_number', e.target.value)} /></Field>
+          <Field label={t('Town')}><input className="sw-input" maxLength={100} value={f.town} onChange={(e) => set('town', e.target.value)} /></Field>
         </div>
-        <Field label="Address"><input className="sw-input" value={f.address} onChange={(e) => set('address', e.target.value)} /></Field>
-        <Field label="About the shop"><textarea className="sw-input" rows={2} value={f.description} onChange={(e) => set('description', e.target.value)} /></Field>
+        <Field label={t('Address')}><input className="sw-input" value={f.address} onChange={(e) => set('address', e.target.value)} /></Field>
+        <Field label={t('About the shop')}><textarea className="sw-input" rows={2} value={f.description} onChange={(e) => set('description', e.target.value)} /></Field>
 
-        <h3>Timings</h3>
+        <h3>{t('Timings')}</h3>
         <div className="sw-two">
-          <Field label="Opens at *"><input type="time" className="sw-input" value={f.opening_time} onChange={(e) => set('opening_time', e.target.value)} /></Field>
-          <Field label="Closes at *"><input type="time" className="sw-input" value={f.closing_time} onChange={(e) => set('closing_time', e.target.value)} /></Field>
+          <Field label={t('Opens at *')}><input type="time" className="sw-input" value={f.opening_time} onChange={(e) => set('opening_time', e.target.value)} /></Field>
+          <Field label={t('Closes at *')}><input type="time" className="sw-input" value={f.closing_time} onChange={(e) => set('closing_time', e.target.value)} /></Field>
         </div>
         <div className="sw-box">
-          <b>Breaks</b><span className="sw-muted"> Buyers cannot order during a break, e.g. 3 PM to 5 PM.</span>
+          <b>{t('Breaks')}</b><span className="sw-muted"> Buyers cannot order during a break, e.g. 3 PM to 5 PM.</span>
           {f.breaks.map((b, i) => (
             <div key={i} className="sw-line">
-              <input type="time" className="sw-input" aria-label="Break from" value={b.start} onChange={(e) => setBreak(i, 'start', e.target.value)} />
-              <span>to</span>
-              <input type="time" className="sw-input" aria-label="Break to" value={b.end} onChange={(e) => setBreak(i, 'end', e.target.value)} />
-              <button type="button" className="sw-link" aria-label="Remove break" onClick={() => setF((o) => ({ ...o, breaks: o.breaks.filter((_, n) => n !== i) }))}>✕</button>
+              <input type="time" className="sw-input" aria-label={t('Break from')} value={b.start} onChange={(e) => setBreak(i, 'start', e.target.value)} />
+              <span>{t('to')}</span>
+              <input type="time" className="sw-input" aria-label={t('Break to')} value={b.end} onChange={(e) => setBreak(i, 'end', e.target.value)} />
+              <button type="button" className="sw-link" aria-label={t('Remove break')} onClick={() => setF((o) => ({ ...o, breaks: o.breaks.filter((_, n) => n !== i) }))}>✕</button>
             </div>
           ))}
-          {f.breaks.length < 3 && <button type="button" className="sw-link" onClick={() => setF((o) => ({ ...o, breaks: [...o.breaks, { start: '15:00', end: '17:00' }] }))}>+ Add a break</button>}
+          {f.breaks.length < 3 && <button type="button" className="sw-link" onClick={() => setF((o) => ({ ...o, breaks: [...o.breaks, { start: '15:00', end: '17:00' }] }))}>{t('+ Add a break')}</button>}
         </div>
         <div className="sw-two">
-          <Field label="Weekly holiday">
+          <Field label={t('Weekly holiday')}>
             <select className="sw-input" value={f.weekly_off} onChange={(e) => set('weekly_off', e.target.value)}>{WEEKLY_OFFS.map((d) => <option key={d}>{d}</option>)}</select>
           </Field>
-          <Field label="Usual delivery time (minutes)">
+          <Field label={t('Usual delivery time (minutes)')}>
             <input className="sw-input" inputMode="numeric" maxLength={3} value={f.estimated_delivery_time} onChange={(e) => set('estimated_delivery_time', e.target.value.replace(/\D/g, ''))} />
           </Field>
         </div>
 
-        <h3>Tax and licence</h3>
+        <h3>{t('Tax and licence')}</h3>
         <div className="sw-facts">
           <div><span className="sw-muted">GSTIN</span><b>{shop?.gstin || 'Not added'}</b></div>
           <div><span className="sw-muted">PAN</span><b>{shop?.pan || 'Not added'}</b></div>
           <div><span className="sw-muted">FSSAI</span><b>{shop?.fssai_number || 'Not added'}</b></div>
         </div>
-        <p className="sw-muted">To change these, the shop photo or the map location, use the seller app → Profile → Edit shop.</p>
+        <p className="sw-muted">{t('To change these, the shop photo or the map location, use the seller app → Profile → Edit shop.')}</p>
 
         {msg && <p className={msg.bad ? 'sw-error' : 'sw-ok'} role="status">{msg.text}</p>}
-        <div className="sw-form-foot"><button className="sw-btn sw-btn-main" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
+        <div className="sw-form-foot"><button className="sw-btn sw-btn-main" disabled={busy}>{busy ? t('Saving…') : t('Save')}</button></div>
       </form>
     </section>
   );
