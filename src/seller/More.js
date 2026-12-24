@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { api } from './api';
+import { api, downloadFile } from './api';
 import { t } from './i18n';
 import { money } from './orderText';
 
@@ -30,11 +30,12 @@ const Stat = ({ label, value, note }) => (
 
 // ---------- Earnings (wallet) ----------
 export function Earnings() {
+  const [msg, setMsg] = useState('');
   const [s, e1] = useLoad('/wallet/summary/');
   const [tx, e2] = useLoad('/wallet/transactions/');
   const p = s?.periods || {};
   return (
-    <Page title={t('Earnings')} sub={t('Money from delivered orders. UNIVERIN pays it to your bank account.')} error={e1 || e2}>
+    <Page title={t('Earnings')} sub={t('Money from delivered orders. UNIVERIN pays it to your bank account.')} error={e1 || e2 || msg}>
       {!s ? <p className="sw-empty">{t('Loading…')}</p> : (
         <>
           <div className="sw-stats">
@@ -53,11 +54,12 @@ export function Earnings() {
       {tx && !(tx.transactions || []).length && <p className="sw-muted">{t('No payments yet.')}</p>}
       {(tx?.transactions || []).length > 0 && (
         <div className="sw-table-wrap"><table className="sw-table">
-          <thead><tr><th>{t('Orders from')}</th><th>{t('to')}</th><th>{t('Orders')}</th><th>{t('Amount')}</th><th>{t('Status')}</th><th>{t('Paid on')}</th><th>{t('Reference')}</th></tr></thead>
+          <thead><tr><th>{t('Orders from')}</th><th>{t('to')}</th><th>{t('Orders')}</th><th>{t('Amount')}</th><th>{t('Status')}</th><th>{t('Paid on')}</th><th>{t('Reference')}</th><th /></tr></thead>
           <tbody>{tx.transactions.map((x) => (
             <tr key={x.id}><td>{date(x.from)}</td><td>{date(x.to)}</td><td>{x.orders}</td><td><b>{money(x.amount)}</b></td>
               <td><span className={x.status === 'settled' ? 'sw-paid' : 'sw-cod'}>{x.status === 'settled' ? t('Paid') : t('Pending')}</span></td>
-              <td>{date(x.paid_at)}</td><td>{x.reference || ''}</td></tr>
+              <td>{date(x.paid_at)}</td><td>{x.reference || ''}</td>
+              <td><button className="sw-link" onClick={() => downloadFile(`/wallet/statement/${x.id}/`, `UNIVERIN statement ${x.from}.pdf`).catch((e) => setMsg(e.message))}>⬇ {t('Statement')}</button></td></tr>
           ))}</tbody>
         </table></div>
       )}

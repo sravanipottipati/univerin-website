@@ -65,5 +65,21 @@ export async function api(path, options = {}) {
   }
 }
 
+// Download a file (PDF statement) with the seller's login.
+export async function downloadFile(path, filename) {
+  const get = (token) => fetch(BASE + path, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  let res;
+  try { res = await get(session()?.access); } catch { throw new ApiError('No internet. Please check the connection and try again.', 0); }
+  if (res.status === 401) { const token = await refresh(); res = await get(token); }
+  if (!res.ok) {
+    let msg = 'Download failed. Please try again.';
+    try { msg = (await res.json()).error || msg; } catch { /* not json */ }
+    throw new ApiError(msg, res.status);
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+}
+
 export const sendOtp = (phone) => raw('/users/send-login-otp/', { method: 'POST', body: { phone_number: phone } });
 export const verifyOtp = (phone, otp) => raw('/users/verify-login-otp/', { method: 'POST', body: { phone_number: phone, otp } });
