@@ -22,8 +22,9 @@ async function raw(path, { method = 'GET', body, token } = {}) {
   try {
     res = await fetch(BASE + path, {
       method,
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // A FormData body (photo upload) sets its own Content-Type.
+      headers: { ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError('No internet. Please check the connection and try again.', 0);
@@ -31,7 +32,9 @@ async function raw(path, { method = 'GET', body, token } = {}) {
   let data = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
-    const msg = (data && (data.error || data.detail || data.message)) || 'Something went wrong. Please try again.';
+    // DRF field errors look like {"price": ["..."]}: show the first one.
+    const first = data && typeof data === 'object' && !data.error && !data.detail ? Object.values(data).flat()[0] : null;
+    const msg = (data && (data.error || data.detail || data.message)) || first || 'Something went wrong. Please try again.';
     throw new ApiError(typeof msg === 'string' ? msg : 'Something went wrong. Please try again.', res.status);
   }
   return data;

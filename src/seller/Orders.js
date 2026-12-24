@@ -1,10 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { api, logout } from './api';
 import { printSlip, PAPERS, testOrder } from './print';
+import Menu from './Menu';
+import Shop from './Shop';
+import { Earnings, Insights, Coupons, Agreement, Notifications, Help } from './More';
+
 import {
   TABS, PREP_CHOICES, REASONS, shortOrderNo, comboOf, comboLine, customisationRows, money,
   acceptTimer, minutesAgo, minutesLeft,
 } from './orderText';
+
+// Every page of the seller app. Orders keep running (and ringing) on every page.
+const PAGES = [['orders', 'Orders'], ['menu', 'Menu'], ['shop', 'Shop & timings'], ['earnings', 'Earnings'], ['insights', 'Insights'],
+  ['offers', 'Offers'], ['agreement', 'Agreement'], ['notifications', 'Notifications'], ['help', 'Help']];
 
 const POLL_MS = 10000;
 const SETTINGS = 'univerin_seller_settings';
@@ -46,6 +54,7 @@ export default function Orders({ onLogout }) {
   const [settings, setSettings] = useState(() => load(SETTINGS, { paper: '80', autoPrint: false }));
   const [sound, setSound] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
+  const [page, setPage] = useState('orders');
   const seen = useRef(null);
 
   const change = (k, v) => setSettings((s) => { const n = { ...s, [k]: v }; keep(SETTINGS, n); return n; });
@@ -144,6 +153,16 @@ export default function Orders({ onLogout }) {
         </div>
       </header>
 
+      <nav className="sw-pages" aria-label="Pages">
+        {PAGES.map(([k, l]) => (
+          <button key={k} className={`sw-page-tab ${page === k ? 'on' : ''}`} aria-current={page === k} onClick={() => setPage(k)}>
+            {l}{k === 'orders' && waiting ? <span className="sw-count">{waiting}</span> : null}
+          </button>
+        ))}
+      </nav>
+      {page !== 'orders' && waiting > 0 && (
+        <button className="sw-banner sw-banner-hot" onClick={() => { setPage('orders'); setTab('new'); }}>🔔 {waiting} new order{waiting > 1 ? 's' : ''} waiting. Click to open.</button>
+      )}
       {!sound && <div className="sw-banner">Click <b>Turn on order sound</b> once, so this page can ring for new orders. Keep this page open.</div>}
       {offline && <div className="sw-banner sw-banner-bad">No connection to UNIVERIN. Trying again… New orders will appear when it connects.</div>}
       {error && <div className="sw-banner sw-banner-bad" role="alert">{error} <button className="sw-link" onClick={() => setError('')}>OK</button></div>}
@@ -174,6 +193,7 @@ export default function Orders({ onLogout }) {
         </section>
       )}
 
+      {page === 'orders' && (<>
       <nav className="sw-tabs" aria-label="Orders">
         {TABS.map((x) => {
           const n = (orders || []).filter((o) => x.statuses.includes(o.status)).length;
@@ -197,6 +217,15 @@ export default function Orders({ onLogout }) {
               ))}
             </div>
           )}
+      </>)}
+      {page === 'menu' && <Menu shop={shop} />}
+      {page === 'shop' && shop && <Shop key={shop.id} shop={shop} onSaved={refresh} />}
+      {page === 'earnings' && <Earnings />}
+      {page === 'insights' && <Insights />}
+      {page === 'offers' && <Coupons />}
+      {page === 'agreement' && <Agreement />}
+      {page === 'notifications' && <Notifications />}
+      {page === 'help' && <Help />}
     </div>
   );
 }
