@@ -84,6 +84,14 @@ const TE = {
   'Schedule for later': 'తర్వాత సమయానికి', 'Pay now, get it at your time': 'ఇప్పుడే చెల్లించండి, మీ సమయానికి అందుకోండి', 'Today': 'ఈరోజు', 'today': 'ఈరోజు', 'tomorrow': 'రేపు',
   'Delivery time': 'డెలివరీ సమయం', 'The restaurant starts cooking at the right time, so your food arrives hot.': 'సరైన సమయానికి రెస్టారెంట్ వంట మొదలుపెడుతుంది, కాబట్టి ఫుడ్ వేడిగా వస్తుంది.',
   'Delivery {day} at {time}': 'డెలివరీ {day} {time} కి', 'Scheduled for {day} at {time}': '{day} {time} కి షెడ్యూల్ చేశారు',
+  'Why the wait?': 'ఎందుకు ఆలస్యం?',
+  'The restaurant has not accepted yet. If they do not accept in {n} min, we cancel and refund you automatically.': 'రెస్టారెంట్ ఇంకా అంగీకరించలేదు. {n} నిమిషాల్లో అంగీకరించకపోతే, ఆటోమేటిక్‌గా క్యాన్సిల్ చేసి డబ్బులు తిరిగి ఇస్తాం.',
+  'The restaurant is busy. Your food needs about {n} more minutes.': 'రెస్టారెంట్ బిజీగా ఉంది. మీ ఫుడ్‌కి ఇంకా సుమారు {n} నిమిషాలు పడుతుంది.',
+  'Your food is ready. We are finding the nearest delivery partner.': 'మీ ఫుడ్ రెడీ. దగ్గరలోని డెలివరీ పార్ట్‌నర్ కోసం చూస్తున్నాం.',
+  'Your delivery partner is on the way to the restaurant.': 'మీ డెలివరీ పార్ట్‌నర్ రెస్టారెంట్‌కు వెళ్తున్నారు.',
+  'Your delivery partner is on the way to the restaurant, about {n} min away.': 'మీ డెలివరీ పార్ట్‌నర్ రెస్టారెంట్‌కు వెళ్తున్నారు, సుమారు {n} నిమిషాల దూరం.',
+  'Your partner drops one more order nearby first. About {n} min to you.': 'మీ పార్ట్‌నర్ దగ్గరలో ఇంకో ఆర్డర్ ముందు ఇస్తున్నారు. మీకు సుమారు {n} నిమిషాలు.',
+  'Running a few minutes late. Your partner is almost there.': 'కొన్ని నిమిషాలు ఆలస్యం. మీ పార్ట్‌నర్ దాదాపు వచ్చేశారు.',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

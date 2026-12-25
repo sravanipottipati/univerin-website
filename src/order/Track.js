@@ -14,6 +14,15 @@ const stepOf = (o) => {
   if (o.status === 'accepted') return 1;
   return 0;
 };
+const WHY = {
+  waiting_shop: ['The restaurant has not accepted yet. If they do not accept in {n} min, we cancel and refund you automatically.'],
+  kitchen_busy: ['The restaurant is busy. Your food needs about {n} more minutes.'],
+  finding_rider: ['Your food is ready. We are finding the nearest delivery partner.'],
+  rider_to_shop: ['Your delivery partner is on the way to the restaurant.', 'Your delivery partner is on the way to the restaurant, about {n} min away.'],
+  other_drop: ['Your partner drops one more order nearby first. About {n} min to you.'],
+  almost_there: ['Running a few minutes late. Your partner is almost there.'],
+};
+const whyText = (d) => { const w = WHY[d.reason]; if (!w) return ''; return t(d.minutes != null && w[1] ? w[1] : w[0], { n: d.minutes ?? '' }); };
 const time = (iso) => (iso ? new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
 const Row = ({ label, value, green, strong }) => <div className={`ow-billrow${strong ? ' strong' : ''}${green ? ' green' : ''}`}><span>{label}</span><span>{value}</span></div>;
 
@@ -54,6 +63,7 @@ export default function Track() {
           <p className="ow-muted">{o.shop_name} · {t('Order {n}', { n: o.order_number || '' })} · {time(o.created_at)}</p>
           {stopped ? (o.refund ? <p className="ow-warn">{t('Refund {stage}{amount}. The money goes back to the same UPI, card or wallet.', { stage: t(({ requested: 'requested', approved: 'approved', started: 'started', completed: 'paid', paid: 'paid', not_approved: 'not approved — please contact help' })[o.refund.stage] || 'started'), amount: o.refund.amount ? ` · ${money(o.refund.amount)}` : '' })}</p> : <p className="ow-warn">{t('If you paid, the money goes back to the same UPI, card or wallet.')}</p>) : (
             <ol className="ow-steps">{STEPS.map(([k, label], i) => <li key={k} className={i < step ? 'done' : i === step ? 'now' : ''}><i />{t(label)}</li>)}</ol>)}
+          {o.delay && whyText(o.delay) ? <div className="ow-why" role="status"><b>{t('Why the wait?')}</b> {whyText(o.delay)}</div> : null}
           {o.delivery_otp ? <div className="ow-otpbox"><span>{t('Share this code with the delivery partner when you get your food')}</span><b>{o.delivery_otp}</b></div> : null}
         </section>
         {!ended && (o.delivery_point?.lat != null || rider) ? (
