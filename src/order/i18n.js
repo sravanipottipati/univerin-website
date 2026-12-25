@@ -92,6 +92,14 @@ const TE = {
   'Your delivery partner is on the way to the restaurant, about {n} min away.': 'మీ డెలివరీ పార్ట్‌నర్ రెస్టారెంట్‌కు వెళ్తున్నారు, సుమారు {n} నిమిషాల దూరం.',
   'Your partner drops one more order nearby first. About {n} min to you.': 'మీ పార్ట్‌నర్ దగ్గరలో ఇంకో ఆర్డర్ ముందు ఇస్తున్నారు. మీకు సుమారు {n} నిమిషాలు.',
   'Running a few minutes late. Your partner is almost there.': 'కొన్ని నిమిషాలు ఆలస్యం. మీ పార్ట్‌నర్ దాదాపు వచ్చేశారు.',
+  'Ordering for someone else?': 'వేరే వాళ్ళ కోసం ఆర్డర్ చేస్తున్నారా?', 'Family, friends or parents in another place': 'వేరే ఊరిలో ఉన్న కుటుంబం, స్నేహితులు లేదా తల్లిదండ్రులు',
+  'Their name': 'వాళ్ళ పేరు', 'e.g. Amma': 'ఉదా: అమ్మ', 'Their mobile number': 'వాళ్ళ మొబైల్ నంబర్',
+  'The delivery partner calls this number. After paying you can send them live tracking on WhatsApp.': 'డెలివరీ పార్ట్‌నర్ ఈ నంబర్‌కు కాల్ చేస్తారు. పే చేశాక వాళ్ళకి WhatsApp లో లైవ్ ట్రాకింగ్ పంపొచ్చు.',
+  'Send tracking to {name}': '{name} కి ట్రాకింగ్ పంపండి', 'Ordering for family?': 'కుటుంబం కోసం ఆర్డర్ చేశారా?',
+  'They can follow the rider and see the delivery code, without the app.': 'యాప్ లేకుండానే వాళ్ళు రైడర్‌ని చూడొచ్చు, డెలివరీ కోడ్ కూడా కనిపిస్తుంది.', 'Share on WhatsApp': 'WhatsApp లో పంపండి',
+  '{who}your food from {shop} is on its way. Follow it live here: {url}': '{who}{shop} నుండి మీ ఫుడ్ వస్తోంది. ఇక్కడ లైవ్ గా చూడండి: {url}',
+  'This order has finished. Thank you!': 'ఈ ఆర్డర్ పూర్తయింది. ధన్యవాదాలు!', 'This link is not valid.': 'ఈ లింక్ పనిచేయడం లేదు.', 'No internet. Please check the connection.': 'ఇంటర్నెట్ లేదు. కనెక్షన్ చూడండి.',
+  'Hello {name}, food is coming for you': 'హలో {name}, మీ కోసం ఫుడ్ వస్తోంది', 'Order food from your town on UNIVERIN': 'మీ ఊరి ఫుడ్ UNIVERIN లో ఆర్డర్ చేయండి',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

@@ -139,3 +139,7 @@
 .ow-sched { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: #eff6ff; color: var(--blue); font-weight: 700; }
 @media (max-width: 420px) { .ow-when { grid-template-columns: 1fr; } }
 .ow-why { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fff8eb; color: #92400e; line-height: 1.4; } .ow-why b { display: block; margin-bottom: 2px; }
+.ow-check-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 18px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
+.ow-check-row input { width: 20px; height: 20px; accent-color: var(--blue); } .ow-check-row .ow-muted { flex-basis: 100%; font-size: 13.5px; padding-left: 30px; }
+.ow-family { padding: 4px 0 0 2px; }
+.ow-sharecard { display: grid; gap: 6px; margin-top: 4px; } .ow-wa { background: #16a34a; }

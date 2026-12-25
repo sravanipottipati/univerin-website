@@ -6,8 +6,8 @@ import { TrackMap } from './map';
 import { orderAgain, useCart } from './again';
 import { t } from './i18n';
 
-const STEPS = [['placed', 'Order placed'], ['accepted', 'Accepted'], ['preparing', 'Being prepared'], ['dispatched', 'On the way'], ['delivered', 'Delivered']];
-const stepOf = (o) => {
+export const STEPS = [['placed', 'Order placed'], ['accepted', 'Accepted'], ['preparing', 'Being prepared'], ['dispatched', 'On the way'], ['delivered', 'Delivered']];
+export const stepOf = (o) => {
   if (o.status === 'delivered' || o.dp_status === 'delivered') return 4;
   if (o.status === 'dispatched' || ['picked_up', 'arrived_at_buyer'].includes(o.dp_status)) return 3;
   if (o.status === 'preparing') return 2;
@@ -22,9 +22,32 @@ const WHY = {
   other_drop: ['Your partner drops one more order nearby first. About {n} min to you.'],
   almost_there: ['Running a few minutes late. Your partner is almost there.'],
 };
-const whyText = (d) => { const w = WHY[d.reason]; if (!w) return ''; return t(d.minutes != null && w[1] ? w[1] : w[0], { n: d.minutes ?? '' }); };
+export const whyText = (d) => { const w = WHY[d.reason]; if (!w) return ''; return t(d.minutes != null && w[1] ? w[1] : w[0], { n: d.minutes ?? '' }); };
 const time = (iso) => (iso ? new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
 const Row = ({ label, value, green, strong }) => <div className={`ow-billrow${strong ? ' strong' : ''}${green ? ' green' : ''}`}><span>{label}</span><span>{value}</span></div>;
+
+// "Share with family on WhatsApp" (25 Dec 2026): a link the family opens without the app.
+function ShareButton({ order }) {
+  const [busy, setBusy] = useState(false); const [msg, setMsg] = useState('');
+  const go = async () => {
+    setBusy(true); setMsg('');
+    try {
+      const d = await api(`/orders/${order.id}/share/`, { method: 'POST' });
+      const who = order.receiver_name ? `${order.receiver_name}, ` : '';
+      const text = t('{who}your food from {shop} is on its way. Follow it live here: {url}', { who, shop: order.shop_name, url: d.url });
+      if (navigator.share) { try { await navigator.share({ text }); return; } catch { /* closed: fall back to WhatsApp */ } }
+      window.open(`https://wa.me/${order.receiver_phone ? `91${order.receiver_phone}` : ''}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    } catch (e) { setMsg(e.status === 403 ? '' : e.message); } finally { setBusy(false); }
+  };
+  return (
+    <div className="ow-card ow-sharecard">
+      <b>{order.receiver_name ? t('Send tracking to {name}', { name: order.receiver_name }) : t('Ordering for family?')}</b>
+      <p className="ow-muted">{t('They can follow the rider and see the delivery code, without the app.')}</p>
+      <button type="button" className="ow-btn ow-wa" onClick={go} disabled={busy}>{t('Share on WhatsApp')}</button>
+      {msg ? <p className="ow-err">{msg}</p> : null}
+    </div>
+  );
+}
 
 export default function Track() {
   const { id } = useParams(); const { state } = useLocation(); const go = useNavigate(); const cart = useCart();
@@ -96,6 +119,7 @@ export default function Track() {
           <Link className="ow-link" to="/order/orders">{t('All my orders')}</Link>
           <Link className="ow-link" to="/contact-us">{t('Need help?')}</Link>
         </div>
+        {!ended && o.can_share ? <ShareButton order={o} /> : null}
       </aside>
     </div>
   );

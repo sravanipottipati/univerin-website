@@ -114,7 +114,7 @@ export default function Checkout() {
   const total = b ? Number(b.customer_total) : est.total;
   const far = quote?.far || (!b && est.outOfRange);
   const address = [draft.house, draft.street, draft.landmark ? `Landmark: ${draft.landmark}` : ''].map((x) => (x || '').trim()).filter(Boolean).join(', ');
-  const receiver = (draft.receiver || '').replace(/\D/g, '');
+  const receiver = draft.forFamily ? (draft.receiver || '').replace(/\D/g, '') : '';
 
   const pay = async (acceptedPaise) => {
     if (working.current) return;
@@ -128,7 +128,7 @@ export default function Checkout() {
     try {
       const d = await api('/orders/payment/create-razorpay/', { method: 'POST', body: {
         channel: 'web', vendor_id: cart.shop.id, ...(when ? { scheduled_for: when } : {}), coupon_code: b ? (quote?.coupon?.code || '') : '', items,
-        delivery_address: address, delivery_latitude: gps.lat, delivery_longitude: gps.lng, notes: (draft.note || '').trim(), receiver_phone: receiver.slice(-10) } });
+        delivery_address: address, delivery_latitude: gps.lat, delivery_longitude: gps.lng, notes: (draft.note || '').trim(), receiver_phone: receiver.slice(-10), receiver_name: receiver ? (draft.receiverName || '').trim() : '' } });
       const paise = Number(d.amount);
       if (!Number.isSafeInteger(paise) || paise <= 0) throw new Error('Could not get the amount. Please try again.');
       const shown = b ? Math.round(total * 100) : Math.round(total) * 100;
@@ -187,7 +187,12 @@ export default function Checkout() {
             <label className="ow-lab">{t('House / flat number')}<input className="ow-in" value={draft.house || ''} onChange={(e) => set('house', e.target.value)} maxLength={80} autoComplete="address-line1" /></label>
             <label className="ow-lab">{t('Street / area')}<input className="ow-in" value={draft.street || ''} onChange={(e) => set('street', e.target.value)} maxLength={120} autoComplete="address-line2" /></label>
             <label className="ow-lab">{t('Landmark (optional)')}<input className="ow-in" value={draft.landmark || ''} onChange={(e) => set('landmark', e.target.value)} maxLength={80} /></label>
-            <label className="ow-lab">{t('Someone else receiving? Their number (optional)')}<input className="ow-in" inputMode="numeric" value={draft.receiver || ''} onChange={(e) => set('receiver', e.target.value.replace(/[^\d ]/g, '').slice(0, 12))} /></label>
+            <label className="ow-check-row"><input type="checkbox" checked={!!draft.forFamily} onChange={(e) => set('forFamily', e.target.checked)} /> <b>{t('Ordering for someone else?')}</b> <span className="ow-muted">{t('Family, friends or parents in another place')}</span></label>
+            {draft.forFamily ? <div className="ow-family">
+              <label className="ow-lab">{t('Their name')}<input className="ow-in" value={draft.receiverName || ''} onChange={(e) => set('receiverName', e.target.value)} maxLength={60} placeholder={t('e.g. Amma')} /></label>
+              <label className="ow-lab">{t('Their mobile number')}<input className="ow-in" inputMode="numeric" value={draft.receiver || ''} onChange={(e) => set('receiver', e.target.value.replace(/[^\d ]/g, '').slice(0, 12))} /></label>
+              <p className="ow-small">{t('The delivery partner calls this number. After paying you can send them live tracking on WhatsApp.')}</p>
+            </div> : null}
             <label className="ow-lab">{t('Note for the restaurant (optional)')}<input className="ow-in" value={draft.note || ''} onChange={(e) => set('note', e.target.value)} maxLength={200} placeholder={t('Less spicy, no onion…')} /></label>
           </section>
         )}
