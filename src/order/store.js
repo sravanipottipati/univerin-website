@@ -70,3 +70,11 @@ export function estimateBill(cart, place) {
   const platform = 11.8;
   return { items, fee, free, km, outOfRange, platform, total: Math.round(items + fee + platform) };
 }
+
+// Order again (from /orders/again/<id>/lines/): replaces the cart with that order's food at today's prices.
+export function fillCart(shop, lines) {
+  write(CART, { shop, lines: lines.map((l) => ({
+    key: lineKey(l.product_id, l.variant_id, l.selection), product_id: l.product_id, variant_id: l.variant_id || null, name: l.name,
+    labels: [l.variant_name, ...(l.labels || [])].filter(Boolean), unit: Number(l.unit), gst: Number(l.gst_percentage) || 0,
+    mode: l.gst_pricing_mode || 'exclusive', qty: l.quantity, selection: l.selection || [] })) });
+}

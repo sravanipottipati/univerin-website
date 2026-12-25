@@ -5,8 +5,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, money } from './api';
 import { changeQty, clearCart, estimateBill, setPlace, useCart, usePlace } from './store';
 import { locate } from './Place';
+import { PinMap } from './map';
 import { useBuyer } from './OrderApp';
 import Login from './Login';
+import { t } from './i18n';
 
 const PENDING = 'univerin_web_pending';
 const readPending = () => { try { return JSON.parse(localStorage.getItem(PENDING)) || null; } catch { return null; } };
@@ -36,6 +38,7 @@ export default function Checkout() {
   const [busy, setBusy] = useState(''); const [err, setErr] = useState(''); const [confirmTotal, setConfirmTotal] = useState(null);
   const [locBusy, setLocBusy] = useState(false);
   const working = useRef(false);
+  const [saved, setSaved] = useState([]);
 
   const set = (k, v) => setDraft((d) => { const n = { ...d, [k]: v }; try { localStorage.setItem(DRAFT, JSON.stringify(n)); } catch { /* */ } return n; });
   const gps = place?.lat != null ? place : null;
@@ -58,6 +61,13 @@ export default function Checkout() {
     return () => { live = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quoteKey]);
+
+  useEffect(() => {          // the buyer's saved addresses from the app, to fill the text quickly
+    if (!buyer) { setSaved([]); return undefined; }
+    let live = true;
+    api('/users/addresses/').then((d) => live && setSaved((Array.isArray(d) ? d : d.addresses || d.results || []).slice(0, 4))).catch(() => {});
+    return () => { live = false; };
+  }, [buyer]);
 
   const finish = useCallback((order) => {
     savePending(null); clearCart();
@@ -88,7 +98,7 @@ export default function Checkout() {
   };
 
   if (!cart.lines.length && !pendingNow) {
-    return <section className="ow-card ow-center"><h1>Your cart is empty</h1><p className="ow-muted">Add food from a shop near you.</p><Link className="ow-btn" to="/order">See shops</Link></section>;
+    return <section className="ow-card ow-center"><h1>{t('Your cart is empty')}</h1><p className="ow-muted">{t('Add food from a shop near you.')}</p><Link className="ow-btn" to="/order">{t('See shops')}</Link></section>;
   }
 
   const est = estimateBill(cart, gps);
@@ -149,22 +159,28 @@ export default function Checkout() {
           <h2>{cart.shop?.name}</h2>
           <ul className="ow-lines">{cart.lines.map((l) => (
             <li key={l.key}><div><b>{l.name}</b>{l.labels?.length ? <small>{l.labels.join(' · ')}</small> : null}</div>
-              <span className="ow-qty small"><button type="button" onClick={() => changeQty(l.key, -1)} aria-label="One less">−</button><b>{l.qty}</b><button type="button" onClick={() => changeQty(l.key, 1)} aria-label="One more">+</button></span>
+              <span className="ow-qty small"><button type="button" onClick={() => changeQty(l.key, -1)} aria-label={t('One less')}>−</button><b>{l.qty}</b><button type="button" onClick={() => changeQty(l.key, 1)} aria-label={t('One more')}>+</button></span>
               <span className="ow-price">{money(l.unit * l.qty)}</span></li>))}</ul>
-          <Link className="ow-link" to={`/order/shop/${cart.shop?.id}`}>+ Add more items</Link>
+          <Link className="ow-link" to={`/order/shop/${cart.shop?.id}`}>{t('+ Add more items')}</Link>
         </section>
 
         {!buyer ? <Login /> : (
           <section className="ow-card">
-            <h2>Deliver to</h2>
-            {gps ? <p className="ow-here">📍 Location shared{gps.accuracy ? ` (within about ${gps.accuracy} m)` : ''} <button type="button" className="ow-link" onClick={fresh} disabled={locBusy}>Update</button></p>
-              : <><p className="ow-muted">We need your exact location so the delivery partner can find you.</p><button type="button" className="ow-btn" onClick={fresh} disabled={locBusy}>{locBusy ? 'Finding you…' : 'Share my location'}</button></>}
-            {gps?.accuracy > 300 ? <p className="ow-warn">Your location looks rough. For the best result, open this page on your phone with location on.</p> : null}
-            <label className="ow-lab">House / flat number<input className="ow-in" value={draft.house || ''} onChange={(e) => set('house', e.target.value)} maxLength={80} autoComplete="address-line1" /></label>
-            <label className="ow-lab">Street / area<input className="ow-in" value={draft.street || ''} onChange={(e) => set('street', e.target.value)} maxLength={120} autoComplete="address-line2" /></label>
-            <label className="ow-lab">Landmark (optional)<input className="ow-in" value={draft.landmark || ''} onChange={(e) => set('landmark', e.target.value)} maxLength={80} /></label>
-            <label className="ow-lab">Someone else receiving? Their number (optional)<input className="ow-in" inputMode="numeric" value={draft.receiver || ''} onChange={(e) => set('receiver', e.target.value.replace(/[^\d ]/g, '').slice(0, 12))} /></label>
-            <label className="ow-lab">Note for the restaurant (optional)<input className="ow-in" value={draft.note || ''} onChange={(e) => set('note', e.target.value)} maxLength={200} placeholder="Less spicy, no onion…" /></label>
+            <h2>{t('Deliver to')}</h2>
+            <p className="ow-muted">{gps?.pinned ? t('Pin placed. The delivery partner comes to this point.') : t('Drag the pin to your door, or tap the map. The delivery partner comes to this point.')}</p>
+            <PinMap at={gps || (cart.shop?.lat ? { lat: cart.shop.lat, lng: cart.shop.lng } : { lat: 14.4426, lng: 79.9865 })}
+              onMove={(p) => setPlace({ ...p, accuracy: 0, pinned: true, label: 'Pin on the map' })} />
+            <div className="ow-row"><button type="button" className="ow-btn line" onClick={fresh} disabled={locBusy}>{locBusy ? t('Finding you…') : t('◎ Use my current location')}</button>
+              {gps && !gps.pinned && gps.accuracy ? <span className="ow-small">{t('Within about {n} m', { n: gps.accuracy })}</span> : null}</div>
+            {!gps ? <p className="ow-warn">{t('Place the pin on your home to see the delivery fee and pay.')}</p> : null}
+            {gps && !gps.pinned && gps.accuracy > 300 ? <p className="ow-warn">{t('Your location looks rough. Please drag the pin to your exact home.')}</p> : null}
+            {saved.length ? <div className="ow-saved-addr"><span className="ow-small">{t('Your saved addresses:')}</span>{saved.map((a) => (
+              <button key={a.id} type="button" className="ow-chip" onClick={() => { set('house', ''); set('street', a.full_address); }}>{a.label || t('Address')}: {String(a.full_address).slice(0, 40)}</button>))}</div> : null}
+            <label className="ow-lab">{t('House / flat number')}<input className="ow-in" value={draft.house || ''} onChange={(e) => set('house', e.target.value)} maxLength={80} autoComplete="address-line1" /></label>
+            <label className="ow-lab">{t('Street / area')}<input className="ow-in" value={draft.street || ''} onChange={(e) => set('street', e.target.value)} maxLength={120} autoComplete="address-line2" /></label>
+            <label className="ow-lab">{t('Landmark (optional)')}<input className="ow-in" value={draft.landmark || ''} onChange={(e) => set('landmark', e.target.value)} maxLength={80} /></label>
+            <label className="ow-lab">{t('Someone else receiving? Their number (optional)')}<input className="ow-in" inputMode="numeric" value={draft.receiver || ''} onChange={(e) => set('receiver', e.target.value.replace(/[^\d ]/g, '').slice(0, 12))} /></label>
+            <label className="ow-lab">{t('Note for the restaurant (optional)')}<input className="ow-in" value={draft.note || ''} onChange={(e) => set('note', e.target.value)} maxLength={200} placeholder={t('Less spicy, no onion…')} /></label>
           </section>
         )}
       </div>
@@ -172,43 +188,43 @@ export default function Checkout() {
       <aside className="ow-col">
         {buyer && quote && (quote.coupon || quote.available.length || quote.error || coupon !== 'auto') ? (
           <section className="ow-card">
-            <h2>Offers</h2>
-            {quote.coupon ? <div className="ow-applied"><div><b>{quote.coupon.code} · You save {money(quote.coupon.discount)}</b><small>{quote.coupon.headline}</small></div><button type="button" className="ow-link red" onClick={() => setCoupon('')}>Remove</button></div> : null}
+            <h2>{t('Offers')}</h2>
+            {quote.coupon ? <div className="ow-applied"><div><b>{quote.coupon.code} · {t('You save {amount}', { amount: money(quote.coupon.discount) })}</b><small>{quote.coupon.headline}</small></div><button type="button" className="ow-link red" onClick={() => setCoupon('')}>{t('Remove')}</button></div> : null}
             {quote.error ? <p className="ow-err">{quote.error}</p> : null}
-            {quote.available.filter((c) => c.code !== quote.coupon?.code).map((c) => <button key={c.code} type="button" className="ow-offer" onClick={() => setCoupon(c.code)}><span><b>{c.code}</b><small>{c.headline}</small></span><em>Apply</em></button>)}
+            {quote.available.filter((c) => c.code !== quote.coupon?.code).map((c) => <button key={c.code} type="button" className="ow-offer" onClick={() => setCoupon(c.code)}><span><b>{c.code}</b><small>{c.headline}</small></span><em>{t('Apply')}</em></button>)}
             <form className="ow-row" onSubmit={(e) => { e.preventDefault(); if (typed) { setCoupon(typed); setTyped(''); } }}>
-              <input className="ow-in" value={typed} onChange={(e) => setTyped(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} placeholder="Coupon code" aria-label="Coupon code" />
-              <button type="submit" className="ow-btn line" disabled={!typed}>Apply</button></form>
+              <input className="ow-in" value={typed} onChange={(e) => setTyped(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} placeholder={t('Coupon code')} aria-label={t('Coupon code')} />
+              <button type="submit" className="ow-btn line" disabled={!typed}>{t('Apply')}</button></form>
           </section>) : null}
 
         <section className="ow-card ow-bill">
-          <h2>Bill</h2>
+          <h2>{t('Bill')}</h2>
           {b ? <>
-            <Row label="Items total" value={money(b.food_value)} />
-            {Number(b.restaurant_discount) > 0 ? <Row label="Restaurant discount" value={`−${money(b.restaurant_discount)}`} green /> : null}
-            {Number(b.restaurant_gst) > 0 ? <Row label="GST on food" value={money(b.restaurant_gst)} /> : null}
-            <Row label="Delivery fee" value={b.free_delivery ? 'FREE' : money(b.customer_delivery_fee)} green={b.free_delivery} />
-            {Number(b.delivery_gst) > 0 ? <Row label="GST on delivery" value={money(b.delivery_gst)} /> : null}
-            {Number(b.platform_fee) > 0 ? <Row label="Platform fee" value={money(b.platform_fee)} /> : null}
-            {Number(b.platform_gst) > 0 ? <Row label="GST on platform fee" value={money(b.platform_gst)} /> : null}
-            {Number(b.univerin_discount) > 0 ? <Row label="UNIVERIN offer" value={`−${money(b.univerin_discount)}`} green /> : null}
+            <Row label={t('Items total')} value={money(b.food_value)} />
+            {Number(b.restaurant_discount) > 0 ? <Row label={t('Restaurant discount')} value={`−${money(b.restaurant_discount)}`} green /> : null}
+            {Number(b.restaurant_gst) > 0 ? <Row label={t('GST on food')} value={money(b.restaurant_gst)} /> : null}
+            <Row label={t('Delivery fee')} value={b.free_delivery ? t('FREE') : money(b.customer_delivery_fee)} green={b.free_delivery} />
+            {Number(b.delivery_gst) > 0 ? <Row label={t('GST on delivery')} value={money(b.delivery_gst)} /> : null}
+            {Number(b.platform_fee) > 0 ? <Row label={t('Platform fee')} value={money(b.platform_fee)} /> : null}
+            {Number(b.platform_gst) > 0 ? <Row label={t('GST on platform fee')} value={money(b.platform_gst)} /> : null}
+            {Number(b.univerin_discount) > 0 ? <Row label={t('UNIVERIN offer')} value={`−${money(b.univerin_discount)}`} green /> : null}
           </> : <>
-            <Row label="Items total" value={money(est.items)} />
-            <Row label={`Delivery fee${est.km != null ? ` (${est.km} km)` : ''}`} value={est.free ? 'FREE' : gps ? money(est.fee) : 'After location'} green={est.free} />
-            <Row label="Platform fee (incl. GST)" value={money(est.platform)} />
+            <Row label={t('Items total')} value={money(est.items)} />
+            <Row label={est.km != null ? t('Delivery fee ({km} km)', { km: est.km }) : t('Delivery fee')} value={est.free ? t('FREE') : gps ? money(est.fee) : t('After location')} green={est.free} />
+            <Row label={t('Platform fee (incl. GST)')} value={money(est.platform)} />
           </>}
-          <Row label="To pay" value={money(total)} strong />
-          {b && (Number(b.restaurant_discount) + Number(b.univerin_discount)) > 0 ? <p className="ow-saved">You saved {money(Number(b.restaurant_discount) + Number(b.univerin_discount))} on this order</p> : null}
-          {far ? <p className="ow-err">This shop does not deliver to your location.</p> : null}
+          <Row label={t('To pay')} value={money(total)} strong />
+          {b && (Number(b.restaurant_discount) + Number(b.univerin_discount)) > 0 ? <p className="ow-saved">{t('You saved {amount} on this order', { amount: money(Number(b.restaurant_discount) + Number(b.univerin_discount)) })}</p> : null}
+          {far ? <p className="ow-err">{t('This shop does not deliver to your location.')}</p> : null}
 
-          {pendingNow ? <div className="ow-warn">An earlier payment is being checked. <button type="button" className="ow-link" onClick={() => recheck(pendingNow)}>Check payment</button></div> : null}
-          {open && !open.ordering ? <p className="ow-warn">{open.message || 'Ordering on the website opens soon. Please order from the UNIVERIN app.'}</p> : null}
-          {confirmTotal ? <p className="ow-warn">The final total is <b>{money(confirmTotal / 100)}</b>. Tap Pay again to continue.</p> : null}
+          {pendingNow ? <div className="ow-warn">{t('An earlier payment is being checked.')} <button type="button" className="ow-link" onClick={() => recheck(pendingNow)}>{t('Check payment')}</button></div> : null}
+          {open && !open.ordering ? <p className="ow-warn">{t(open.message || 'Ordering on the website opens soon. Please order from the UNIVERIN app.')}</p> : null}
+          {confirmTotal ? <p className="ow-warn">{t('The final total is {amount}. Tap Pay again to continue.', { amount: money(confirmTotal / 100) })}</p> : null}
           {err ? <p className="ow-err" role="alert">{err}</p> : null}
           {buyer ? <button type="button" className="ow-btn wide ow-pay" disabled={!!busy || !open?.ordering || far || !gps}
-            onClick={() => pay(confirmTotal)}>{busy || `Pay ${money(confirmTotal ? confirmTotal / 100 : total)} online`}</button>
-            : <p className="ow-muted">Log in to pay.</p>}
-          <p className="ow-small">UPI, cards and wallets through Razorpay. Cash on delivery is not available on the website yet.</p>
+            onClick={() => pay(confirmTotal)}>{busy || t('Pay {amount} online', { amount: money(confirmTotal ? confirmTotal / 100 : total) })}</button>
+            : <p className="ow-muted">{t('Log in to pay.')}</p>}
+          <p className="ow-small">{t('UPI, cards and wallets through Razorpay. Cash on delivery is not available on the website yet.')}</p>
         </section>
       </aside>
     </div>

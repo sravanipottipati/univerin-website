@@ -4,9 +4,11 @@ import { Link } from 'react-router-dom';
 import { Curve } from './Edges';
 import { PLAY, socials } from './homeText';
 import logo from './app-logo-full.png';
+import useOrderingOpen from './order/useOpen';
 
 export function Top() {
   const [open, setOpen] = useState(false);       // the menu on phones
+  const ordering = useOrderingOpen();            // website ordering switched on for everyone
   const close = () => setOpen(false);
   useEffect(() => {
     if (!open) return undefined;
@@ -18,6 +20,7 @@ export function Top() {
     <header className={`top${open ? ' open' : ''}`}>
       <Link to="/" className="top-logo" onClick={close}><img src={logo} alt="UNIVERIN home" width="150" height="45" /></Link>
       <nav id="menu" aria-label="Main"><Link to="/about" onClick={close}>About us</Link><a href="/#food" onClick={close}>Food</a><a href="/#restaurants" onClick={close}>For restaurants</a><a href="/#deliver" onClick={close}>Deliver with us</a><Link to="/contact-us" onClick={close}>Help</Link><Link to="/seller" onClick={close}>Seller login</Link></nav>
+      {ordering ? <Link className="top-order" to="/order" onClick={close}>Order online</Link> : null}
       <a className="top-get" href={PLAY} target="_blank" rel="noopener noreferrer">Get the app</a>
       <button type="button" className="top-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><span className="bars" aria-hidden="true"><i /><i /><i /></span>{open ? 'Close' : 'Menu'}</button>
     </header>

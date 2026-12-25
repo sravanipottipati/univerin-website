@@ -82,3 +82,35 @@
 .ow-tick { width: 72px; height: 72px; border-radius: 50%; background: #dcfce7; color: var(--green); font-size: 40px; font-weight: 800; display: grid; place-items: center; }
 .ow-big { font-size: 18px; font-weight: 700; } .ow-status { padding: 8px 16px; border-radius: 999px; background: #e6efff; color: var(--blue); font-weight: 700; }
 @media (max-width: 520px) { .ow-pic { width: 104px; } .ow-pic img { width: 104px; height: 96px; } .ow-add, .ow-qty { min-width: 92px; } .ow-menu li { padding: 14px; } .ow-logo img { height: 30px; } .ow-cartbtn { padding: 0 12px; } }
+/* step 2: maps, tracking, my orders, order again */
+.ow-map { height: 280px; border-radius: 14px; overflow: hidden; margin-top: 10px; background: #e6efff; z-index: 0; } .ow-map.track { height: 360px; margin: 0; }
+.ow-mapcard { padding: 10px; } .ow-mapcard .ow-small { padding: 0 6px 4px; }
+.ow-mk { display: grid; place-items: center; } .ow-mk span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: #fff; box-shadow: 0 3px 10px rgba(6, 22, 70, .3); font-size: 18px; }
+.ow-mk span { line-height: 1; } .ow-mk.rider span { background: #fff7d6; } .ow-mk.home span { background: #e6efff; }
+.ow-mk b { transform: rotate(45deg); font-weight: 400; }
+.ow-track h1 { font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
+.ow-steps { display: grid; gap: 0; margin-top: 18px; } .ow-steps li { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--soft); }
+.ow-steps i { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #cbd5e1; background: #fff; flex: none; position: relative; z-index: 1; }
+.ow-steps li + li::before { content: ''; position: absolute; left: 8px; top: -10px; height: 22px; width: 2.5px; background: #cbd5e1; }
+.ow-steps li.done { color: var(--ink); } .ow-steps li.done i { background: var(--green); border-color: var(--green); } .ow-steps li.done + li::before, .ow-steps li.now::before { background: var(--green); }
+.ow-steps li.now { color: var(--ink); font-weight: 800; } .ow-steps li.now i { border-color: var(--blue); box-shadow: 0 0 0 5px rgba(22, 105, 239, .18); animation: owpulse 1.6s infinite; }
+@keyframes owpulse { 50% { box-shadow: 0 0 0 9px rgba(22, 105, 239, .05); } } @media (prefers-reduced-motion: reduce) { .ow-steps li.now i { animation: none; } }
+.ow-otpbox { margin-top: 18px; display: grid; gap: 6px; justify-items: center; padding: 16px; border-radius: 14px; background: #eff6ff; border: 1px solid #bfdbfe; text-align: center; } .ow-otpbox b { font-size: 34px; letter-spacing: .25em; color: var(--blue); }
+.ow-lines.plain li { grid-template-columns: 1fr auto; }
+.ow-narrow { max-width: 720px; margin: 0 auto; } .ow-title { font-size: 30px; margin: 6px 0 14px; }
+.ow-orders { display: grid; gap: 12px; } .ow-orderhead { display: flex; justify-content: space-between; gap: 10px; align-items: center; color: inherit; text-decoration: none; font-size: 18px; }
+.ow-orders .ow-muted { margin-top: 6px; font-size: 14.5px; }
+.ow-tag { font-size: 13px; font-weight: 700; padding: 4px 10px 2px; border-radius: 999px; background: #e6efff; color: var(--blue); white-space: nowrap; } .ow-tag.delivered { background: #dcfce7; color: var(--green); } .ow-tag.cancelled, .ow-tag.rejected { background: #fee2e2; color: #b91c1c; }
+.ow-again { margin-top: 18px; } .ow-again-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 320px); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.ow-againcard { padding: 16px; display: grid; gap: 6px; align-content: start; } .ow-againcard.shut { opacity: .6; } .ow-againcard .ow-muted { font-size: 14px; }
+.ow-saved-addr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.ow-chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px 4px; font-size: 14px; color: var(--ink); text-align: left; }
+@media (max-width: 520px) { .ow-hide-s { display: none; } .ow-bar-r { gap: 10px; } }
+.ow-lang { min-height: 40px; padding: 2px 12px 0; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; }
+.ow-bar-r .ow-link { white-space: nowrap; }
+@media (max-width: 520px) {
+  .ow-bar { padding: 8px 12px; gap: 8px; } .ow-logo img { height: 26px; }
+  .ow-bar-r { gap: 8px; } .ow-bar-r .ow-link { font-size: 14px; }
+  .ow-lang { min-height: 36px; padding: 2px 8px 0; font-size: 14px; }
+  .ow-cartbtn { padding: 0 10px; gap: 4px; } .ow-cartword { display: none; }
+}

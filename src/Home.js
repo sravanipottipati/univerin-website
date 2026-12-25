@@ -6,6 +6,8 @@ import Partner from './Partner';
 import { Awning, Curve, OpenSign, Skyline } from './Edges';
 import PlayButton from './PlayButton';
 import { Features, Products } from './Features';
+import { Link } from 'react-router-dom';
+import useOrderingOpen from './order/useOpen';
 import { PLAY, foods, ridePoints, shopPoints } from './homeText';
 import biryani from './food/biryani.webp';
 import meals from './food/meals.webp';
@@ -50,6 +52,7 @@ function useArrive() {
 
 export default function Home() {
   const page = useArrive();
+  const ordering = useOrderingOpen();
   return (
     <div className="home" id="top" ref={page}>
       <Top />
@@ -59,7 +62,7 @@ export default function Home() {
         <section className="food hero-food" id="food">
           <h1>Everything you’re craving is available here</h1>
           <p className="lead">Biryani, meals, burgers, cakes, coffee and juices from the restaurants and shops of your own town, brought home by a delivery partner from your town.</p>
-          <div className="hero-cta"><PlayButton /><small>Free app for Android phones</small></div>
+          <div className="hero-cta">{ordering ? <Link className="order-now" to="/order">Order online now</Link> : null}<PlayButton /><small>{ordering ? 'Or get the free Android app' : 'Free app for Android phones'}</small></div>
           <ul>{foods.map(([id, name, bg]) => <li key={id} style={{ background: bg }}><span className="dish"><img src={PICS[id]} alt="" width="320" height="320" /></span><h3>{name}</h3></li>)}</ul>
         </section>
 
