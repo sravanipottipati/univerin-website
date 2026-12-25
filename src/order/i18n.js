@@ -72,6 +72,9 @@ const TE = {
   'No orders yet.': 'ఇంకా ఆర్డర్లు లేవు.', 'Find food near you': 'దగ్గరలో ఫుడ్ వెతకండి', 'Track': 'ట్రాక్', 'Waiting for restaurant': 'రెస్టారెంట్ కోసం ఎదురుచూపు',
   'Preparing': 'తయారవుతోంది', 'Cancelled': 'క్యాన్సిల్', 'Not accepted': 'అంగీకరించలేదు',
   'Your cart has food from {a}. Replace it with this order?': 'మీ కార్ట్‌లో {a} ఫుడ్ ఉంది. దాని బదులు ఈ ఆర్డర్ వేయాలా?', 'Not available now, so left out: {list}': 'ఇప్పుడు అందుబాటులో లేనివి వదిలేశాం: {list}',
+  'Your usual': 'మీకు ఇష్టమైనది', 'Order in one tap': 'ఒక్క ట్యాప్‌లో ఆర్డర్', 'You often order this on {day}': 'మీరు తరచుగా {day} రోజుల్లో ఇది ఆర్డర్ చేస్తారు',
+  'You often order this around {time}': 'మీరు తరచుగా {time} కి ఇది ఆర్డర్ చేస్తారు', 'You have ordered this {n} times': 'మీరు ఇది {n} సార్లు ఆర్డర్ చేశారు',
+  'Monday': 'సోమవారం', 'Tuesday': 'మంగళవారం', 'Wednesday': 'బుధవారం', 'Thursday': 'గురువారం', 'Friday': 'శుక్రవారం', 'Saturday': 'శనివారం', 'Sunday': 'ఆదివారం',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

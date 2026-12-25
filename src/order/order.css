@@ -114,3 +114,5 @@
   .ow-lang { min-height: 36px; padding: 2px 8px 0; font-size: 14px; }
   .ow-cartbtn { padding: 0 10px; gap: 4px; } .ow-cartword { display: none; }
 }
+.ow-usual { margin-bottom: 14px; border: 2px solid #c7dbff; background: linear-gradient(180deg, #f3f8ff, #fff); max-width: 560px; display: grid; gap: 4px; }
+.ow-usual-h { font-weight: 800; color: var(--blue); } .ow-usual b { font-size: 18px; } .ow-usual-why { color: var(--blue); font-weight: 600; font-size: 14px; }

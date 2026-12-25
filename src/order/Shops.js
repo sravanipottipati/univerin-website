@@ -25,24 +25,33 @@ export function ShopCard({ s }) {
 
 function Again() {
   const buyer = useBuyer(); const cart = useCart(); const go = useNavigate();
-  const [rows, setRows] = useState([]); const [busy, setBusy] = useState('');
+  const [rows, setRows] = useState([]); const [busy, setBusy] = useState(''); const [usual, setUsual] = useState(null);
   useEffect(() => {
-    if (!buyer) { setRows([]); return undefined; }
+    if (!buyer) { setRows([]); setUsual(null); return undefined; }
     let live = true;
     api('/orders/again/').then((d) => live && setRows(d.orders || [])).catch(() => {});
+    api('/orders/usual/').then((d) => live && setUsual((d.usual || [])[0] || null)).catch(() => {});
     return () => { live = false; };
   }, [buyer]);
-  if (!rows.length) return null;
+  const tap = (id) => { setBusy(id); orderAgain(id, cart, go).catch((e) => window.alert(e.message)).finally(() => setBusy('')); };
+  const why = usual && (usual.why_kind === 'day' ? t('You often order this on {day}', { day: t(usual.why_day) })
+    : usual.why_kind === 'hour' ? t('You often order this around {time}', { time: usual.why_time }) : t('You have ordered this {n} times', { n: usual.times }));
+  if (!rows.length && !usual) return null;
   return (
-    <section className="ow-again"><h2 className="ow-h2">{t('Order again')}</h2>
+    <section className="ow-again">
+      {usual ? <div className="ow-card ow-usual"><p className="ow-usual-h">✨ {t('Your usual')}</p>
+        <b>{usual.items.map((i) => `${i.quantity} × ${i.name}`).join(', ')}</b>
+        <p className="ow-muted">{usual.shop_name} · {money(usual.food_total)}</p><p className="ow-usual-why">{why}</p>
+        <button type="button" className="ow-btn wide" disabled={busy === usual.order_id} onClick={() => tap(usual.order_id)}>⚡ {t('Order in one tap')}</button></div> : null}
+      {rows.length ? <><h2 className="ow-h2">{t('Order again')}</h2>
       <div className="ow-again-row">{rows.map((r) => (
         <div key={r.order_id} className={`ow-card ow-againcard${r.is_open ? '' : ' shut'}`}>
           <b>{r.shop_name}</b>
           <p className="ow-muted">{r.items.map((i) => `${i.quantity} × ${i.name}`).join(', ')}</p>
           <div className="ow-row"><span className="ow-price">{money(r.food_total)}</span>
-            {r.is_open ? <button type="button" className="ow-btn" disabled={busy === r.order_id} onClick={() => { setBusy(r.order_id); orderAgain(r.order_id, cart, go).catch((e) => window.alert(e.message)).finally(() => setBusy('')); }}>{t('Add to cart')}</button>
+            {r.is_open ? <button type="button" className="ow-btn" disabled={busy === r.order_id} onClick={() => tap(r.order_id)}>{t('Add to cart')}</button>
               : <small className="ow-muted">{r.opens_at ? t('Opens {time}', { time: r.opens_at }) : t('Closed now')}</small>}</div>
-        </div>))}</div>
+        </div>))}</div></> : null}
     </section>
   );
 }
