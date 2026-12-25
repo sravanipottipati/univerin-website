@@ -11,6 +11,7 @@ import About from './About';
 import SellerApp from './seller/SellerApp';
 import OrderApp from './order/OrderApp';
 import SharedTrack from './order/SharedTrack';
+import TownPage from './town/TownPage';
 
 // A new page opens at its top; a link such as /#food opens the home page at that part.
 function ScrollToTop() {
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/seller" element={<SellerApp />} />
         <Route path="/order/*" element={<OrderApp />} />
         <Route path="/t/:token" element={<SharedTrack />} />
+        <Route path="/town/:slug" element={<TownPage />} />
       </Routes>
     </Router>
   );

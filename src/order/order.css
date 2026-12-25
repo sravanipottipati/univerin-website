@@ -143,3 +143,6 @@
 .ow-check-row input { width: 20px; height: 20px; accent-color: var(--blue); } .ow-check-row .ow-muted { flex-basis: 100%; font-size: 13.5px; padding-left: 30px; }
 .ow-family { padding: 4px 0 0 2px; }
 .ow-sharecard { display: grid; gap: 6px; margin-top: 4px; } .ow-wa { background: #16a34a; }
+.ow-install { position: fixed; z-index: 25; left: 50%; top: 72px; transform: translateX(-50%); width: min(560px, calc(100% - 20px)); display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border-radius: 16px; box-shadow: 0 12px 34px rgba(6, 22, 70, .25); }
+.ow-install img { border-radius: 12px; flex: none; } .ow-install-txt { flex: 1; display: grid; gap: 2px; font-size: 14px; } .ow-install-txt span { color: var(--soft); font-size: 13px; }
+.ow-install .ow-btn { min-height: 40px; padding: 2px 16px 0; }

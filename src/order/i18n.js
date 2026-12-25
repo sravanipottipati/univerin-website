@@ -100,6 +100,8 @@ const TE = {
   '{who}your food from {shop} is on its way. Follow it live here: {url}': '{who}{shop} నుండి మీ ఫుడ్ వస్తోంది. ఇక్కడ లైవ్ గా చూడండి: {url}',
   'This order has finished. Thank you!': 'ఈ ఆర్డర్ పూర్తయింది. ధన్యవాదాలు!', 'This link is not valid.': 'ఈ లింక్ పనిచేయడం లేదు.', 'No internet. Please check the connection.': 'ఇంటర్నెట్ లేదు. కనెక్షన్ చూడండి.',
   'Hello {name}, food is coming for you': 'హలో {name}, మీ కోసం ఫుడ్ వస్తోంది', 'Order food from your town on UNIVERIN': 'మీ ఊరి ఫుడ్ UNIVERIN లో ఆర్డర్ చేయండి',
+  'Add UNIVERIN to your home screen': 'UNIVERIN ని మీ హోమ్ స్క్రీన్‌కు జోడించండి', 'Tap the Share button below, then “Add to Home Screen”.': 'కింద Share బటన్ నొక్కి, “Add to Home Screen” ఎంచుకోండి.',
+  'Opens like an app, faster, with no download from a store.': 'స్టోర్ నుండి డౌన్‌లోడ్ లేకుండానే యాప్ లాగా, వేగంగా తెరుచుకుంటుంది.', 'Add': 'జోడించు', 'Not now': 'ఇప్పుడు వద్దు',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

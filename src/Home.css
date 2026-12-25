@@ -230,3 +230,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .home .order-now:hover { background: #166534; }
 @media (max-width: 759px) { .home .top-order { display: none; } }
 @media (min-width: 760px) { .prods ul { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
+/* 25 Dec 2026: live towns on the home page, town pages */
+.live-towns { padding: clamp(40px, 5vw, 72px) var(--gut) 0; }
+.live-towns h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(22px, 2.4vw, 32px); }
+.live-dot { width: 12px; height: 12px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 6px rgba(22, 163, 74, .18); flex: none; animation: livepulse 1.8s infinite; }
+@keyframes livepulse { 50% { box-shadow: 0 0 0 10px rgba(22, 163, 74, .05); } } @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.live-towns ul { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.live-towns a { display: grid; gap: 2px; min-width: 190px; padding: 14px 18px 12px; border: 1.5px solid #e3e9f6; border-radius: 18px; text-decoration: none; background: #fff; }
+.live-towns a:hover { border-color: var(--blue); } .live-towns b { font-size: 19px; } .live-towns span { color: var(--soft); font-size: 14.5px; }
+.town-in { max-width: 1120px; margin: 0 auto; padding: 120px max(4vw, 14px) 60px; }
+.town-hero { margin-bottom: 20px; } .town-kicker { color: var(--blue); font-weight: 700; } .town-hero h1 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; margin-top: 4px; }
+.town-hero .hero-cta { padding: 0; } .town-list { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--soft); } .town-list a { color: var(--blue); font-weight: 700; }

@@ -1,3 +1,8 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Disallow: /order/checkout
+Disallow: /order/orders
+Disallow: /t/
+Disallow: /seller
+
+Sitemap: https://www.univerin.in/sitemap.xml

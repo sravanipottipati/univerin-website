@@ -8,6 +8,7 @@ import Shops from './Shops';
 import Shop from './Shop';
 import Checkout from './Checkout';
 import Track from './Track';
+import InstallTip from './InstallTip';
 import Orders from './Orders';
 import logo from '../app-logo-full.png';
 import './order.css';
@@ -59,6 +60,7 @@ export default function OrderApp() {
           <Route path="*" element={<Shops />} />
         </Routes>
       </main>
+      <InstallTip />
       <footer className="ow-foot"><Link to="/">univerin.in</Link> · <Link to="/terms-and-conditions">{t('Terms')}</Link> · <Link to="/refund-policy">{t('Refunds')}</Link> · <Link to="/contact-us">{t('Help')}</Link></footer>
     </div>
   );

@@ -8,6 +8,7 @@ import PlayButton from './PlayButton';
 import { Features, Products } from './Features';
 import { Link } from 'react-router-dom';
 import useOrderingOpen from './order/useOpen';
+import LiveTowns from './town/LiveTowns';
 import { PLAY, foods, ridePoints, shopPoints } from './homeText';
 import biryani from './food/biryani.webp';
 import meals from './food/meals.webp';
@@ -66,6 +67,7 @@ export default function Home() {
           <ul>{foods.map(([id, name, bg]) => <li key={id} style={{ background: bg }}><span className="dish"><img src={PICS[id]} alt="" width="320" height="320" /></span><h3>{name}</h3></li>)}</ul>
         </section>
 
+        <LiveTowns />
         <Features />
         <Products />
 
