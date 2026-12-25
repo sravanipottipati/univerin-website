@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Curve } from './Edges';
-import { PLAY } from './homeText';
+import { PLAY, socials } from './homeText';
 import logo from './app-logo-full.png';
 
 export function Top() {
@@ -25,16 +25,31 @@ export function Top() {
 }
 
 export function Foot() {
+  // Founder, 25 Dec 2026: no phone number and no seller agreement here (sellers find it in their app and seller login).
+  const col = (title, links) => (
+    <nav aria-label={title}><h3>{title}</h3>{links.map(([to, label]) => (to.startsWith('/') && !to.includes('#')
+      ? <Link key={label} to={to}>{label}</Link> : <a key={label} href={to}>{label}</a>))}</nav>
+  );
   return (
     <footer className="foot">
       <Curve fill="#fff" />
       <div className="foot-in">
-        <div><img src={logo} alt="UNIVERIN" width="150" height="45" /><p>A product of Univerin Private Limited. UNIVERIN connects customers with local shops. The food is prepared and sold by the shops.</p></div>
-        <div><h3>Call us</h3><a href="tel:+919000869619">+91 90008 69619</a><p>Monday to Saturday, 9 AM to 6 PM</p></div>
-        <div><h3>Write to us</h3><a href="mailto:support@univerin.in">support@univerin.in</a></div>
-        <nav aria-label="Policies"><Link to="/about">About us</Link><Link to="/privacy-policy">Privacy policy</Link><Link to="/terms-and-conditions">Terms and conditions</Link><Link to="/refund-policy">Refunds and cancellation</Link><Link to="/seller">Seller login</Link><Link to="/seller-agreement">Seller agreement</Link><Link to="/delete-account">Delete your account</Link><Link to="/contact-us">Help and contact</Link></nav>
+        <div className="foot-brand">
+          <img src={logo} alt="UNIVERIN" width="150" height="45" />
+          <p>A product of Univerin Private Limited. UNIVERIN connects customers with local shops. The food is prepared and sold by the shops.</p>
+          <a className="foot-mail" href="mailto:support@univerin.in">support@univerin.in</a>
+          <a className="foot-play" href={PLAY} target="_blank" rel="noopener noreferrer" aria-label="Get UNIVERIN on Google Play">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5zm11.6 8.2L6.4 2l11.9 6.8zm0 2.6 2.7 1.9L6.4 22zm4.5-3.3 2.4 1.4c.7.4.7 1.4 0 1.8l-2.4 1.4-3-2.3z" /></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          {socials.length > 0 && <div className="foot-social">{socials.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</div>}
+        </div>
+        {col('UNIVERIN', [['/about', 'About us'], ['/#products', 'Our products'], ['/#app', 'The app'], ['/contact-us', 'Help and contact']])}
+        {col('For restaurants', [['/#restaurants', 'Partner with us'], ['/seller', 'Seller login']])}
+        {col('For delivery partners', [['/#deliver', 'Become a delivery partner']])}
+        {col('Learn more', [['/privacy-policy', 'Privacy policy'], ['/terms-and-conditions', 'Terms and conditions'], ['/refund-policy', 'Refunds and cancellation'], ['/delete-account', 'Delete your account']])}
       </div>
-      <p className="copy">© {new Date().getFullYear()} Univerin Private Limited</p>
+      <p className="copy">© {new Date().getFullYear()} Univerin Private Limited. All rights reserved.</p>
     </footer>
   );
 }

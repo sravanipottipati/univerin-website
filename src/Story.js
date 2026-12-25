@@ -63,7 +63,7 @@ export default function Story() {
           <div className="words">
             {chapters.map((c, i) => (
               <article key={c.title} ref={(el) => { words.current[i] = el; }}>
-                {i === 0 ? <h1>{c.title}</h1> : <h2>{c.title}</h2>}
+                <h2>{c.title}</h2>
                 <p>{c.text}</p>
                 {i === 0 && <><PlayButton /><small>Free app for Android phones</small></>}
                 {c.card && <div className="live"><span>{c.card[0]}</span><b ref={(el) => { if (i === 2) mins.current[0] = el; }}>{c.card[1] || 'About 9 min'}</b></div>}

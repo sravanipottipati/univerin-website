@@ -2,7 +2,7 @@
 export const PLAY = 'https://play.google.com/store/apps/details?id=com.univerin.app';
 
 export const chapters = [
-  { title: 'Your whole town’s food, one ride away', text: 'Order from restaurants, bakeries, cafés and juice shops near you. A delivery partner from your town brings it home.' },
+  { title: 'How your order reaches you', text: 'Scroll down and follow one order across the town: from the restaurant to your door.' },
   { title: 'The kitchen gets to work', text: 'The restaurant accepts your order and tells you how long cooking will take.', card: ['Order progress', 'Preparing your food'] },
   { title: 'Watch it cross the town', text: 'Your delivery partner picks up the food and you follow the ride on the map.', card: ['Estimated delivery', null] },
   { title: 'Safe at your door, with your own OTP', text: 'Share your six-digit OTP when the food is in your hands. That closes the order.', card: ['Your delivery OTP', '482716'] },
@@ -21,3 +21,25 @@ export const shopPoints = [
 ];
 
 export const ridePoints = ['You choose the days and hours you work', 'You can call the shop or the customer from the order', 'Your earnings are listed delivery by delivery'];
+
+// "What's waiting for you on the app" (founder, 25 Dec 2026). Only what the app really does; `soon` is shown as Coming soon.
+export const features = [
+  ['repeat', 'Order again in one tap', 'Your last orders are on the home screen. Tap once and they are back in the cart.'],
+  ['search', 'Search inside every shop', 'Find the dish you want in a big menu in seconds, by name or category.'],
+  ['map', 'Follow the ride live', 'See your delivery partner on the map, with the minutes left.'],
+  ['shield', 'Your own delivery code', 'The order closes only when you share your six-digit code at the door.'],
+  ['tag', 'Offers from your town', 'Restaurant offers and coupons, with “You saved” shown on every bill.'],
+  ['language', 'Telugu or English', 'Use the whole app in the language you are most comfortable with.'],
+  ['shops', 'Many shops, one payment', 'Biryani from one shop and a cake from another, paid together.', true],
+  ['gift', 'Rewards and birthday treats', 'Rewards for regular orders, a birthday offer and a gift for inviting friends.', true],
+];
+
+// Our products (founder, 25 Dec 2026). HospiJunction and software solutions: waiting for the founder's details.
+export const products = [
+  { key: 'univerin', name: 'UNIVERIN', text: 'Food and shops from your own town, delivered by a partner from your town.', link: PLAY, cta: 'Get the app' },
+  { key: 'hospi', name: 'HospiJunction', text: 'Details coming soon.', link: '', cta: '' },
+  { key: 'software', name: 'Software solutions', text: 'Details coming soon.', link: '', cta: '' },
+];
+
+// Social media pages: add a [name, url] when the founder gives the link; an empty list shows nothing.
+export const socials = [];

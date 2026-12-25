@@ -5,6 +5,7 @@ import Phone from './Phone';
 import Partner from './Partner';
 import { Awning, Curve, OpenSign, Skyline } from './Edges';
 import PlayButton from './PlayButton';
+import { Features, Products } from './Features';
 import { PLAY, foods, ridePoints, shopPoints } from './homeText';
 import biryani from './food/biryani.webp';
 import meals from './food/meals.webp';
@@ -54,13 +55,16 @@ export default function Home() {
       <Top />
 
       <main>
-        <Story />
-
-        <section className="food" id="food">
-          <Curve fill="#fff" />
-          <h2>Everything you’re craving is already in your town</h2>
+        {/* Founder, 25 Dec 2026: the food first, so a first-time visitor sees at once what UNIVERIN is. */}
+        <section className="food hero-food" id="food">
+          <h1>Everything you’re craving is available here</h1>
+          <p className="lead">Biryani, meals, burgers, cakes, coffee and juices from the restaurants and shops of your own town, brought home by a delivery partner from your town.</p>
+          <div className="hero-cta"><PlayButton /><small>Free app for Android phones</small></div>
           <ul>{foods.map(([id, name, bg]) => <li key={id} style={{ background: bg }}><span className="dish"><img src={PICS[id]} alt="" width="320" height="320" /></span><h3>{name}</h3></li>)}</ul>
         </section>
+
+        <Features />
+        <Products />
 
         <section className="app-band">
           <Curve fill="#1669ef" />
@@ -96,6 +100,8 @@ export default function Home() {
             <Partner />
           </div>
         </section>
+        {/* The ride through the 3D town, now at the end: "how your order reaches you". */}
+        <Story />
       </main>
 
       <Foot />
