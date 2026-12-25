@@ -43,13 +43,14 @@ export default function Track() {
   const step = stepOf(o); const stopped = ['cancelled', 'rejected'].includes(o.status);
   const b = o.bill;
   const eta = o.eta?.eta_minutes; const ready = o.eta?.ready_in_minutes;
+  const sched = o.schedule?.scheduled_for && step < 3 && !stopped ? o.schedule : null;   // scheduled order, not on the way yet
 
   return (
     <div className="ow-check">
       <div className="ow-col">
         <section className="ow-card ow-track">
           {fresh && step === 0 ? <p className="ow-saved">{t('✓ Payment received. Your order is placed.')}</p> : null}
-          <h1>{stopped ? (o.status === 'rejected' ? t('The restaurant could not take this order') : t('Order cancelled')) : step === 4 ? t('Delivered. Enjoy your food!') : step === 3 ? (eta != null ? t('Arriving in about {n} min', { n: Math.max(1, eta) }) : t('On the way to you')) : step >= 1 ? (ready != null ? t('Food ready in about {n} min', { n: Math.max(1, ready) }) : t('The restaurant is preparing your food')) : t('Waiting for the restaurant to accept')}</h1>
+          <h1>{sched ? t('Scheduled for {day} at {time}', { day: sched.day === 'today' ? t('today') : sched.day, time: sched.time }) : stopped ? (o.status === 'rejected' ? t('The restaurant could not take this order') : t('Order cancelled')) : step === 4 ? t('Delivered. Enjoy your food!') : step === 3 ? (eta != null ? t('Arriving in about {n} min', { n: Math.max(1, eta) }) : t('On the way to you')) : step >= 1 ? (ready != null ? t('Food ready in about {n} min', { n: Math.max(1, ready) }) : t('The restaurant is preparing your food')) : t('Waiting for the restaurant to accept')}</h1>
           <p className="ow-muted">{o.shop_name} · {t('Order {n}', { n: o.order_number || '' })} · {time(o.created_at)}</p>
           {stopped ? (o.refund ? <p className="ow-warn">{t('Refund {stage}{amount}. The money goes back to the same UPI, card or wallet.', { stage: t(({ requested: 'requested', approved: 'approved', started: 'started', completed: 'paid', paid: 'paid', not_approved: 'not approved — please contact help' })[o.refund.stage] || 'started'), amount: o.refund.amount ? ` · ${money(o.refund.amount)}` : '' })}</p> : <p className="ow-warn">{t('If you paid, the money goes back to the same UPI, card or wallet.')}</p>) : (
             <ol className="ow-steps">{STEPS.map(([k, label], i) => <li key={k} className={i < step ? 'done' : i === step ? 'now' : ''}><i />{t(label)}</li>)}</ol>)}

@@ -34,11 +34,10 @@ export const features = [
   ['gift', 'Rewards and birthday treats', 'Rewards for regular orders, a birthday offer and a gift for inviting friends.', true],
 ];
 
-// Our products (founder, 25 Dec 2026). HospiJunction and software solutions: waiting for the founder's details.
+// Our products (founder, 25 Dec 2026): UNIVERIN and HospiJunction only. HospiJunction: waiting for the founder's details.
 export const products = [
   { key: 'univerin', name: 'UNIVERIN', text: 'Food and shops from your own town, delivered by a partner from your town.', link: PLAY, cta: 'Get the app' },
   { key: 'hospi', name: 'HospiJunction', text: 'Details coming soon.', link: '', cta: '' },
-  { key: 'software', name: 'Software solutions', text: 'Details coming soon.', link: '', cta: '' },
 ];
 
 // Social media pages: add a [name, url] when the founder gives the link; an empty list shows nothing.

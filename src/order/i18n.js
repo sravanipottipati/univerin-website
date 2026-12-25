@@ -80,6 +80,10 @@ const TE = {
   'Closed for today': 'ఈరోజుకి మూసేశారు', 'Holiday today · Opens {when}': 'ఈరోజు సెలవు · {when} కి తెరుస్తారు', 'Holiday today': 'ఈరోజు సెలవు',
   'Not taking orders right now': 'ఇప్పుడు ఆర్డర్లు తీసుకోవడం లేదు', 'Closed now · Opens {when}': 'ఇప్పుడు మూసి ఉంది · {when} కి తెరుస్తారు', 'Tomorrow': 'రేపు',
   'Closed': 'మూసి ఉంది', 'Pure veg': 'ప్యూర్ వెజ్', 'Veg mode is on: non-veg items are hidden.': 'వెజ్ మోడ్ ఆన్: నాన్-వెజ్ ఐటమ్స్ దాచాము.',
+  'When?': 'ఎప్పుడు కావాలి?', 'As soon as possible': 'వెంటనే', 'Cooking starts after the restaurant accepts': 'రెస్టారెంట్ అంగీకరించాక వంట మొదలవుతుంది',
+  'Schedule for later': 'తర్వాత సమయానికి', 'Pay now, get it at your time': 'ఇప్పుడే చెల్లించండి, మీ సమయానికి అందుకోండి', 'Today': 'ఈరోజు', 'today': 'ఈరోజు', 'tomorrow': 'రేపు',
+  'Delivery time': 'డెలివరీ సమయం', 'The restaurant starts cooking at the right time, so your food arrives hot.': 'సరైన సమయానికి రెస్టారెంట్ వంట మొదలుపెడుతుంది, కాబట్టి ఫుడ్ వేడిగా వస్తుంది.',
+  'Delivery {day} at {time}': 'డెలివరీ {day} {time} కి', 'Scheduled for {day} at {time}': '{day} {time} కి షెడ్యూల్ చేశారు',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

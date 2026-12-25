@@ -39,6 +39,7 @@ export default function Checkout() {
   const [locBusy, setLocBusy] = useState(false);
   const working = useRef(false);
   const [saved, setSaved] = useState([]);
+  const [slots, setSlots] = useState([]); const [when, setWhen] = useState(''); const [day, setDay] = useState('today');   // scheduled orders
 
   const set = (k, v) => setDraft((d) => { const n = { ...d, [k]: v }; try { localStorage.setItem(DRAFT, JSON.stringify(n)); } catch { /* */ } return n; });
   const gps = place?.lat != null ? place : null;
@@ -68,6 +69,13 @@ export default function Checkout() {
     api('/users/addresses/').then((d) => live && setSaved((Array.isArray(d) ? d : d.addresses || d.results || []).slice(0, 4))).catch(() => {});
     return () => { live = false; };
   }, [buyer]);
+
+  useEffect(() => {          // scheduled orders: the shop's free times, only when switched on for this buyer
+    if (!buyer || !cart.shop?.id) { setSlots([]); return undefined; }
+    let live = true;
+    api(`/orders/schedule/${cart.shop.id}/`).then((d) => live && setSlots(d.enabled ? d.slots || [] : [])).catch(() => live && setSlots([]));
+    return () => { live = false; };
+  }, [buyer, cart.shop?.id]);
 
   const finish = useCallback((order) => {
     savePending(null); clearCart();
@@ -119,7 +127,7 @@ export default function Checkout() {
     working.current = true; setBusy('Preparing payment…');
     try {
       const d = await api('/orders/payment/create-razorpay/', { method: 'POST', body: {
-        channel: 'web', vendor_id: cart.shop.id, coupon_code: b ? (quote?.coupon?.code || '') : '', items,
+        channel: 'web', vendor_id: cart.shop.id, ...(when ? { scheduled_for: when } : {}), coupon_code: b ? (quote?.coupon?.code || '') : '', items,
         delivery_address: address, delivery_latitude: gps.lat, delivery_longitude: gps.lng, notes: (draft.note || '').trim(), receiver_phone: receiver.slice(-10) } });
       const paise = Number(d.amount);
       if (!Number.isSafeInteger(paise) || paise <= 0) throw new Error('Could not get the amount. Please try again.');
@@ -186,6 +194,22 @@ export default function Checkout() {
       </div>
 
       <aside className="ow-col">
+        {buyer && slots.length ? (
+          <section className="ow-card">
+            <h2>{t('When?')}</h2>
+            <div className="ow-when">
+              <button type="button" className={!when ? 'on' : ''} onClick={() => setWhen('')}><b>{t('As soon as possible')}</b><small>{t('Cooking starts after the restaurant accepts')}</small></button>
+              <button type="button" className={when ? 'on' : ''} onClick={() => { const first = slots.find((s) => s.day === day) || slots[0]; setDay(first.day); setWhen(first.at); }}><b>{t('Schedule for later')}</b><small>{t('Pay now, get it at your time')}</small></button>
+            </div>
+            {when ? <>
+              <div className="ow-chips">{['today', 'tomorrow'].filter((d) => slots.some((s) => s.day === d)).map((d) => (
+                <button key={d} type="button" className={day === d ? 'on' : ''} onClick={() => { setDay(d); setWhen(slots.find((s) => s.day === d).at); }}>{t(d === 'today' ? 'Today' : 'Tomorrow')}</button>))}</div>
+              <select className="ow-in" value={when} onChange={(e) => setWhen(e.target.value)} aria-label={t('Delivery time')}>
+                {slots.filter((s) => s.day === day).map((s) => <option key={s.at} value={s.at}>{s.time}</option>)}</select>
+              <p className="ow-small">{t('The restaurant starts cooking at the right time, so your food arrives hot.')}</p>
+            </> : null}
+          </section>) : null}
+
         {buyer && quote && (quote.coupon || quote.available.length || quote.error || coupon !== 'auto') ? (
           <section className="ow-card">
             <h2>{t('Offers')}</h2>
@@ -217,6 +241,7 @@ export default function Checkout() {
           {b && (Number(b.restaurant_discount) + Number(b.univerin_discount)) > 0 ? <p className="ow-saved">{t('You saved {amount} on this order', { amount: money(Number(b.restaurant_discount) + Number(b.univerin_discount)) })}</p> : null}
           {far ? <p className="ow-err">{t('This shop does not deliver to your location.')}</p> : null}
 
+          {when ? <p className="ow-sched">🕐 {t('Delivery {day} at {time}', { day: t(slots.find((s) => s.at === when)?.day === 'tomorrow' ? 'tomorrow' : 'today'), time: slots.find((s) => s.at === when)?.time || '' })}</p> : null}
           {pendingNow ? <div className="ow-warn">{t('An earlier payment is being checked.')} <button type="button" className="ow-link" onClick={() => recheck(pendingNow)}>{t('Check payment')}</button></div> : null}
           {open && !open.ordering ? <p className="ow-warn">{t(open.message || 'Ordering on the website opens soon. Please order from the UNIVERIN app.')}</p> : null}
           {confirmTotal ? <p className="ow-warn">{t('The final total is {amount}. Tap Pay again to continue.', { amount: money(confirmTotal / 100) })}</p> : null}
