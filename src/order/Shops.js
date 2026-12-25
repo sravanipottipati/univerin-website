@@ -114,7 +114,7 @@ export default function Shops() {
             </>
           )}
         </>
-      ) : <p className="ow-muted ow-center">{t('Share your location or type your town to see the shops that deliver to you.')}</p>}
+      ) : <p className="ow-muted ow-hint">{t('Share your location or type your town to see the shops that deliver to you.')}</p>}
     </>
   );
 }

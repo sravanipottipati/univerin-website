@@ -131,3 +131,6 @@
 .ow-ordlink { display: inline-flex; align-items: center; gap: 6px; } @media (min-width: 521px) { .ow-ordlink svg { display: none; } }
 @media (max-width: 520px) { .ow-logo img { height: 24px; } }
 @media (max-width: 400px) { .ow-bar { padding: 8px 8px; } .ow-bar-r { gap: 5px; } .ow-veg, .ow-lang { padding: 2px 6px 0; } .ow-veg { gap: 4px; } .ow-cartbtn { padding: 0 8px; } .ow-logo img { height: 22px; } }
+.ow-hint { margin-top: 18px; }
+/* every shop picture the same size, even square logos */
+.ow-shop-pic { overflow: hidden; } .ow-shop-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
