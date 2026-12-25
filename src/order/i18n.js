@@ -75,6 +75,11 @@ const TE = {
   'Your usual': 'మీకు ఇష్టమైనది', 'Order in one tap': 'ఒక్క ట్యాప్‌లో ఆర్డర్', 'You often order this on {day}': 'మీరు తరచుగా {day} రోజుల్లో ఇది ఆర్డర్ చేస్తారు',
   'You often order this around {time}': 'మీరు తరచుగా {time} కి ఇది ఆర్డర్ చేస్తారు', 'You have ordered this {n} times': 'మీరు ఇది {n} సార్లు ఆర్డర్ చేశారు',
   'Monday': 'సోమవారం', 'Tuesday': 'మంగళవారం', 'Wednesday': 'బుధవారం', 'Thursday': 'గురువారం', 'Friday': 'శుక్రవారం', 'Saturday': 'శనివారం', 'Sunday': 'ఆదివారం',
+  'On a short break · Back at {time}': 'చిన్న విరామం · {time} కి మళ్ళీ తెరుస్తారు', 'On a short break': 'చిన్న విరామం',
+  'Opens today at {time}': 'ఈరోజు {time} కి తెరుస్తారు', 'Not open yet': 'ఇంకా తెరవలేదు', 'Closed for today · Opens {when}': 'ఈరోజుకి మూసేశారు · {when} కి తెరుస్తారు',
+  'Closed for today': 'ఈరోజుకి మూసేశారు', 'Holiday today · Opens {when}': 'ఈరోజు సెలవు · {when} కి తెరుస్తారు', 'Holiday today': 'ఈరోజు సెలవు',
+  'Not taking orders right now': 'ఇప్పుడు ఆర్డర్లు తీసుకోవడం లేదు', 'Closed now · Opens {when}': 'ఇప్పుడు మూసి ఉంది · {when} కి తెరుస్తారు', 'Tomorrow': 'రేపు',
+  'Closed': 'మూసి ఉంది', 'Pure veg': 'ప్యూర్ వెజ్', 'Veg mode is on: non-veg items are hidden.': 'వెజ్ మోడ్ ఆన్: నాన్-వెజ్ ఐటమ్స్ దాచాము.',
   'Order food online | UNIVERIN': 'ఆన్‌లైన్ లో ఫుడ్ ఆర్డర్ | UNIVERIN',
 };
 

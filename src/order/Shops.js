@@ -4,7 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, pub, money } from './api';
 import { useBuyer } from './OrderApp';
 import { orderAgain, useCart } from './again';
-import { usePlace } from './store';
+import { usePlace, useVegMode } from './store';
+import { closedText, isVeg } from './shopState';
 import Place from './Place';
 import { t } from './i18n';
 
@@ -12,10 +13,12 @@ const KINDS = [['', 'All'], ['restaurant', 'Restaurants'], ['bakery', 'Bakeries'
 const where = (place) => (place?.lat != null ? `lat=${place.lat}&lng=${place.lng}` : `town=${encodeURIComponent(place?.town || '')}`);
 
 export function ShopCard({ s }) {
+  const items = (s.products || []).filter((p) => !p.is_draft);
+  const pureVeg = items.length > 0 && items.every(isVeg);
   return (
     <Link to={`/order/shop/${s.id}`} className={`ow-shop${s.is_open === false ? ' shut' : ''}`}>
       <div className="ow-shop-pic">{s.banner_image ? <img src={s.banner_image} alt="" loading="lazy" /> : <span>{(s.shop_name || '?').slice(0, 1)}</span>}
-        {s.is_open === false ? <em>{s.opens_at ? t('Opens {time}', { time: s.opens_at }) : t('Closed now')}</em> : null}</div>
+        {s.is_open === false ? <em>{closedText(s)}</em> : null}{pureVeg ? <i className="ow-pureveg">{t('Pure veg')}</i> : null}</div>
       <h3>{s.shop_name}</h3>
       <p>{[s.rating && Number(s.rating) > 0 ? `★ ${Number(s.rating).toFixed(1)}` : null, s.distance != null && s.distance < 900 ? `${s.distance} km` : null, s.estimated_delivery_time ? `${s.estimated_delivery_time} min` : null].filter(Boolean).join(' · ')}</p>
       {Number(s.min_order_value) > 0 ? <small>{t('Free delivery above {amount}', { amount: money(s.min_order_value) })}</small> : null}
@@ -78,7 +81,9 @@ export default function Shops() {
     return () => { live = false; clearTimeout(t); };
   }, [q, place]);
 
-  const open = (shops || []).filter((s) => s.is_open !== false); const shut = (shops || []).filter((s) => s.is_open === false);
+  const vegMode = useVegMode();
+  const shown = (shops || []).filter((s) => !vegMode || !(s.products || []).length || (s.products || []).some((p) => !p.is_draft && isVeg(p)));
+  const open = shown.filter((s) => s.is_open !== false); const shut = shown.filter((s) => s.is_open === false);
   return (
     <>
       <section className="ow-hero">
@@ -94,7 +99,7 @@ export default function Shops() {
           {found ? (
             <section className="ow-found" aria-live="polite">
               {!found.products?.length && !found.shops?.length ? <p className="ow-muted">{t('Nothing found for “{q}”.', { q: q.trim() })}</p> : null}
-              {found.products?.length ? <ul className="ow-dishes">{found.products.slice(0, 30).map((p) => (
+              {found.products?.length ? <ul className="ow-dishes">{found.products.filter((p) => !vegMode || isVeg(p)).slice(0, 30).map((p) => (
                 <li key={p.id}><Link to={`/order/shop/${p.shop_id}`}><b>{p.name}</b><span>{p.shop_name}</span><span className="ow-price">{money(p.price)}</span></Link></li>))}</ul> : null}
               {found.shops?.length ? <div className="ow-grid">{found.shops.slice(0, 12).map((s) => <ShopCard key={s.id} s={s} />)}</div> : null}
             </section>

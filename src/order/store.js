@@ -78,3 +78,8 @@ export function fillCart(shop, lines) {
     labels: [l.variant_name, ...(l.labels || [])].filter(Boolean), unit: Number(l.unit), gst: Number(l.gst_percentage) || 0,
     mode: l.gst_pricing_mode || 'exclusive', qty: l.quantity, selection: l.selection || [] })) });
 }
+
+// Veg mode (founder, 25 Dec 2026): show only vegetarian food everywhere on the website. Kept in this browser.
+const VEG = 'univerin_web_veg';
+export const useVegMode = () => useStored(VEG) === true;
+export const setVegMode = (on) => write(VEG, on ? true : null);

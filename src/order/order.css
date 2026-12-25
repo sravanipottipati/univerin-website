@@ -116,3 +116,18 @@
 }
 .ow-usual { margin-bottom: 14px; border: 2px solid #c7dbff; background: linear-gradient(180deg, #f3f8ff, #fff); max-width: 560px; display: grid; gap: 4px; }
 .ow-usual-h { font-weight: 800; color: var(--blue); } .ow-usual b { font-size: 18px; } .ow-usual-why { color: var(--blue); font-weight: 600; font-size: 14px; }
+/* 25 Dec: veg mode, clearer closed shops */
+.ow-veg { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 2px 12px 0; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-weight: 700; }
+.ow-veg i { position: relative; width: 30px; height: 17px; border-radius: 999px; background: #cbd5e1; transition: background .15s; top: -1px; }
+.ow-veg i::after { content: ''; position: absolute; left: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.ow-veg.on { border-color: #86efac; background: #f0fdf4; color: var(--green); } .ow-veg.on i { background: var(--green); } .ow-veg.on i::after { transform: translateX(13px); }
+.ow-shop.shut { opacity: 1; } .ow-shop.shut .ow-shop-pic, .ow-shop.shut h3, .ow-shop.shut p, .ow-shop.shut small { filter: grayscale(1); opacity: .55; }
+.ow-shop.shut .ow-shop-pic em { filter: none; }
+.ow-shop-pic em { background: #374151; }
+.ow-pureveg { position: absolute; right: 10px; top: 10px; background: #fff; color: var(--green); font-style: normal; font-weight: 800; font-size: 12px; padding: 3px 8px 1px; border-radius: 8px; border: 1.5px solid #86efac; }
+.ow-menu.closed li { filter: grayscale(1); } .ow-menu.closed .ow-item, .ow-menu.closed .ow-pic img { opacity: .6; }
+.ow-add.shut { display: grid; place-items: center; color: #6b7280; background: #f3f4f6; box-shadow: none; cursor: default; }
+@media (max-width: 520px) { .ow-veg { min-height: 36px; padding: 2px 8px 0; font-size: 14px; gap: 5px; } .ow-veg i { width: 26px; } .ow-veg.on i::after { transform: translateX(9px); } }
+.ow-ordlink { display: inline-flex; align-items: center; gap: 6px; } @media (min-width: 521px) { .ow-ordlink svg { display: none; } }
+@media (max-width: 520px) { .ow-logo img { height: 24px; } }
+@media (max-width: 400px) { .ow-bar { padding: 8px 8px; } .ow-bar-r { gap: 5px; } .ow-veg, .ow-lang { padding: 2px 6px 0; } .ow-veg { gap: 4px; } .ow-cartbtn { padding: 0 8px; } .ow-logo img { height: 22px; } }

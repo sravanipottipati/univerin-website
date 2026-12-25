@@ -2,7 +2,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { pub, money } from './api';
-import { addLine, cartCount, changeQty, lineKey, useCart } from './store';
+import { addLine, cartCount, changeQty, lineKey, setVegMode, useCart, useVegMode } from './store';
+import { closedText } from './shopState';
 import { t } from './i18n';
 
 const veg = (p) => (p.food_type ? ['veg', 'vegan'].includes(p.food_type) : p.is_veg);
@@ -61,7 +62,8 @@ function Options({ p, onClose, onAdd }) {
 
 export default function Shop() {
   const { id } = useParams(); const go = useNavigate(); const cart = useCart();
-  const [shop, setShop] = useState(null); const [err, setErr] = useState(''); const [choose, setChoose] = useState(null); const [vegOnly, setVegOnly] = useState(false);
+  const [shop, setShop] = useState(null); const [err, setErr] = useState(''); const [choose, setChoose] = useState(null);
+  const vegOnly = useVegMode(); const setVegOnly = setVegMode;
 
   useEffect(() => {
     let live = true;
@@ -102,15 +104,16 @@ export default function Shop() {
           <Link to="/order" className="ow-back">{t('← All shops')}</Link>
           <h1>{shop.shop_name}</h1>
           <p>{[shop.town, shop.rating && Number(shop.rating) > 0 ? `★ ${Number(shop.rating).toFixed(1)} (${shop.total_reviews || 0})` : null, shop.estimated_delivery_time ? `${shop.estimated_delivery_time} min` : null].filter(Boolean).join(' · ')}</p>
-          {shop.is_open === false ? <p className="ow-shut">{shop.closed_reason || t('Closed now')}{shop.opens_at ? ` · ${t('Opens {time}', { time: shop.opens_at })}` : ''}. {t('You can look at the menu, and order when it opens.')}</p> : null}
+          {shop.is_open === false ? <p className="ow-shut">{closedText(shop)}. {t('You can look at the menu, and order when it opens.')}</p> : null}
           {Number(shop.min_order_value) > 0 ? <p className="ow-muted">{t('Free delivery on orders above {amount}', { amount: money(shop.min_order_value) })}</p> : null}
         </div>
       </section>
       <label className="ow-vegonly"><input type="checkbox" checked={vegOnly} onChange={(e) => setVegOnly(e.target.checked)} /> {t('Veg only')}</label>
+      {vegOnly && (shop.products || []).some((p) => !p.is_draft && !veg(p)) ? <p className="ow-small">{t('Veg mode is on: non-veg items are hidden.')}</p> : null}
       {sections.length > 1 ? <nav className="ow-chips ow-sections" aria-label="Menu sections">{sections.map(([k]) => <a key={k} href={`#sec-${encodeURIComponent(k)}`}>{k}</a>)}</nav> : null}
       {sections.map(([k, list]) => (
         <section key={k} id={`sec-${encodeURIComponent(k)}`} className="ow-sec"><h2 className="ow-h2">{k === 'Menu' ? t('Menu') : k}</h2>
-          <ul className="ow-menu">{list.map((p) => {
+          <ul className={`ow-menu${shop.is_open === false ? ' closed' : ''}`}>{list.map((p) => {
             const line = plain(p); const off = p.is_available === false;
             const mrp = Number(p.mrp) > Number(p.price) ? Number(p.mrp) : 0;
             return (
@@ -125,6 +128,7 @@ export default function Shop() {
                 <div className="ow-pic">
                   {p.image_url ? <img src={p.image_url} alt="" loading="lazy" /> : null}
                   {off ? <span className="ow-soldout">{t('Not available')}</span>
+                    : shop.is_open === false && !line ? <span className="ow-add shut">{t('Closed')}</span>
                     : line ? <span className="ow-qty"><button type="button" onClick={() => changeQty(line.key, -1)} aria-label={t('One less')}>−</button><b>{line.qty}</b><button type="button" onClick={() => changeQty(line.key, 1)} aria-label={t('One more')}>+</button></span>
                       : <button type="button" className="ow-add" onClick={() => tap(p)}>{t('ADD')}{(p.variants || []).length || (p.customisations || []).length ? <small>{t('options')}</small> : null}</button>}
                 </div>
