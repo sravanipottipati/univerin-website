@@ -48,7 +48,7 @@ export function Products() {
             <span className="prod-mark">{p.key === 'univerin' ? <img src={icon} alt="" width="64" height="64" /> : p.name.slice(0, 1)}</span>
             <h3>{p.name}</h3>
             <p>{p.text}</p>
-            {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">{p.cta} →</a>}
+            {p.link && <a href={p.link} {...(p.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{p.cta} →</a>}
           </li>
         ))}
       </ul>

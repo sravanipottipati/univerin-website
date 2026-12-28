@@ -34,10 +34,11 @@ export const features = [
   ['gift', 'Rewards and birthday treats', 'Rewards for regular orders, a birthday offer and a gift for inviting friends.', true],
 ];
 
-// Our products (founder, 25 Dec 2026): UNIVERIN and HospiJunction only. HospiJunction: waiting for the founder's details.
+// Our products (founder, 28 Dec 2026): UNIVERIN, HospiJunction and software solutions, with the founder's words.
 export const products = [
   { key: 'univerin', name: 'UNIVERIN', text: 'Food and shops from your own town, delivered by a partner from your town.', link: PLAY, cta: 'Get the app' },
-  { key: 'hospi', name: 'HospiJunction', text: 'Details coming soon.', link: '', cta: '' },
+  { key: 'hospi', name: 'HospiJunction', text: 'UNIVERIN’s healthcare platform for easy hospital appointments, doctor consultations and hassle-free healthcare access. Book your doctor in 30 seconds.', link: 'https://hospijunction.com', cta: 'Visit HospiJunction' },
+  { key: 'software', name: 'Software solutions', text: 'We build custom mobile apps, websites and software tailored to each business’s needs, helping it grow through technology and innovation.', link: 'mailto:support@univerin.in?subject=Software%20solutions', cta: 'Talk to us' },
 ];
 
 // Social media pages: add a [name, url] when the founder gives the link; an empty list shows nothing.
