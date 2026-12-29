@@ -17,9 +17,8 @@ export default function ContactUs() {
       <Top />
       <main>
         <section className="help-top">
-          <div><h1>How can we help?</h1><p className="lead">Talk to the UNIVERIN team in Andhra Pradesh by phone or email.</p></div>
+          <div><h1>How can we help?</h1><p className="lead">Write to the UNIVERIN team in Andhra Pradesh. We reply within 24 hours.</p></div>
           <div className="help-ways">
-            <a href="tel:+919000869619"><span>Call us</span><b>+91 90008 69619</b><span>Monday to Saturday, 9 AM to 6 PM</span></a>
             <a href="mailto:support@univerin.in"><span>Write to us</span><b>support@univerin.in</b><span>We reply within 24 hours</span></a>
           </div>
         </section>
@@ -31,7 +30,7 @@ export default function ContactUs() {
           <Curve fill="#ffd9a6" />
           <div><h2>Do you run a restaurant?</h2><p>To list your restaurant, bakery, café or juice shop, register in the app or send your shop details to <a href="mailto:support@univerin.in">support@univerin.in</a>.</p></div>
           <address><h2>Operational address</h2><p>Univerin Private Limited<br />4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p>
-            <h2>Grievance officer</h2><p>Amudala Subramanyam<br /><a href="mailto:grievance@univerin.in">grievance@univerin.in</a><br /><a href="tel:+919000869619">+91 90008 69619</a></p><p>We confirm your complaint within 48 hours and settle it within one month.</p></address>
+            <h2>Grievance officer</h2><p>Amudala Subramanyam<br /><a href="mailto:grievance@univerin.in">grievance@univerin.in</a></p><p>We confirm your complaint within 48 hours and settle it within one month.</p></address>
         </section>
       </main>
       <Foot />

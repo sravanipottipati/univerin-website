@@ -44,7 +44,7 @@ export default function About() {
         <section className="help-more">
           <Curve fill="#ffd9a6" />
           <div><h2>The company</h2><p>Univerin Private Limited<br />Operational address: 4/11, Sankarapuram, Govindampalli<br />Obulavaripalle 516105<br />Andhra Pradesh, India</p><p>GSTIN: 37AADCU8846J1ZP</p></div>
-          <div><h2>Talk to us</h2><p>Call <a href="tel:+919000869619">+91 90008 69619</a> or write to <a href="mailto:support@univerin.in">support@univerin.in</a>. More ways to get help are on the <Link to="/contact-us">help page</Link>.</p><PlayButton /></div>
+          <div><h2>Talk to us</h2><p>Write to <a href="mailto:support@univerin.in">support@univerin.in</a>. More ways to get help are on the <Link to="/contact-us">help page</Link>.</p><PlayButton /></div>
         </section>
       </main>
       <Foot />

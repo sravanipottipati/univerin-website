@@ -43,7 +43,7 @@ export default function RefundPolicy() {
       </section>
       <section>
         <h2>6. Contact for refunds</h2>
-        <p>Email: <Mail /><br />Phone: <a href="tel:+919000869619">+91 90008 69619</a>, Monday to Saturday, 9 AM to 6 PM</p>
+        <p>Email: <Mail /> (we reply within 24 hours)</p>
         <p>Univerin Private Limited, 4/11, Sankarapuram, Govindampalli, Obulavaripalle 516105, Andhra Pradesh, India</p>
         <p>This policy does not reduce the rights you have under consumer law.</p>
       </section>

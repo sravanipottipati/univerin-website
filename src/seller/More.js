@@ -322,9 +322,8 @@ export function Help() {
   return (
     <Page title={t('Help')} sub={t('We are here to help your shop.')}>
       <div className="sw-two">
-        <div className="sw-panel"><h3>{t('Call us')}</h3><p><a href="tel:+919000869619">+91 90008 69619</a></p><p className="sw-muted">{t('Monday to Saturday, 9 AM to 6 PM')}</p></div>
         <div className="sw-panel"><h3>{t('Write to us')}</h3><p><a href="mailto:support@univerin.in">support@univerin.in</a></p></div>
-        <div className="sw-panel"><h3>{t('Grievance officer')}</h3><p>Amudala Subramanyam</p><p><a href="tel:+919000869619">9000869619</a> · <a href="mailto:grievance@univerin.in">grievance@univerin.in</a></p></div>
+        <div className="sw-panel"><h3>{t('Grievance officer')}</h3><p>Amudala Subramanyam</p><p><a href="mailto:grievance@univerin.in">grievance@univerin.in</a></p></div>
         <div className="sw-panel"><h3>{t('Policies')}</h3><ul className="sw-list">
           <li><a href="/seller-agreement" target="_blank" rel="noreferrer">{t('Seller agreement')}</a></li>
           <li><a href="/terms-and-conditions" target="_blank" rel="noreferrer">{t('Terms and conditions')}</a></li>
