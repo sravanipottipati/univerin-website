@@ -1,6 +1,6 @@
 // The app's features and our products, on the home page (founder, 25 Dec 2026).
 import React from 'react';
-import { features, products } from './homeText';
+import { features, products, usps } from './homeText';
 import icon from './app-icon.png';
 
 const P = {
@@ -29,6 +29,24 @@ export function Features() {
           <li key={key} className={soon ? 'soon' : ''}>
             <span className="feat-icon"><Icon name={key} /></span>
             <h3>{title}{soon && <em>Coming soon</em>}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function Usps() {
+  return (
+    <section className="usps" id="why">
+      <h2>Why order on UNIVERIN?</h2>
+      <p className="lead">Fair for you and fair for the shops of your town.</p>
+      <ul>
+        {usps.map(([big, title, text, bg]) => (
+          <li key={title} style={{ background: bg }}>
+            <strong>{big}</strong>
+            <h3>{title}</h3>
             <p>{text}</p>
           </li>
         ))}

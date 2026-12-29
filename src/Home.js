@@ -5,7 +5,7 @@ import Phone from './Phone';
 import Partner from './Partner';
 import { Awning, Curve, OpenSign, Skyline } from './Edges';
 import PlayButton from './PlayButton';
-import { Features, Products } from './Features';
+import { Usps, Products } from './Features';
 import { Link } from 'react-router-dom';
 import useOrderingOpen from './order/useOpen';
 import LiveTowns from './town/LiveTowns';
@@ -68,7 +68,7 @@ export default function Home() {
         </section>
 
         <LiveTowns />
-        <Features />
+        <Usps />
         <Products />
 
         <section className="app-band">

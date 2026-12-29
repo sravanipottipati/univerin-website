@@ -34,6 +34,13 @@ export const features = [
   ['gift', 'Rewards and birthday treats', 'Rewards for regular orders, a birthday offer and a gift for inviting friends.', true],
 ];
 
+// Why UNIVERIN (founder, 28 Dec 2026): our USPs, in place of the feature list. [big word, title, text, colour]
+export const usps = [
+  ['₹0', 'Free delivery', 'No delivery charge on orders in your town, within 6 km.', '#ffe9d6'],
+  ['₹0', 'Zero platform fee', 'No extra fee on your bill. You pay only for the food and its taxes.', '#e3f0ff'],
+  ['Low', 'Low commission', 'Restaurants pay a small commission, so the shops of your town keep fair prices.', '#e6f7ea'],
+];
+
 // Our products (founder, 28 Dec 2026): UNIVERIN, HospiJunction and software solutions, with the founder's words.
 export const products = [
   { key: 'univerin', name: 'UNIVERIN', text: 'Food and shops from your own town, delivered by a partner from your town.', link: PLAY, cta: 'Get the app' },
