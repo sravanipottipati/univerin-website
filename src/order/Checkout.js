@@ -231,11 +231,10 @@ export default function Checkout() {
           {b ? <>
             <Row label={t('Items total')} value={money(b.food_value)} />
             {Number(b.restaurant_discount) > 0 ? <Row label={t('Restaurant discount')} value={`−${money(b.restaurant_discount)}`} green /> : null}
-            {Number(b.restaurant_gst) > 0 ? <Row label={t('GST on food')} value={money(b.restaurant_gst)} /> : null}
             <Row label={t('Delivery fee')} value={b.free_delivery ? t('FREE') : money(b.customer_delivery_fee)} green={b.free_delivery} />
-            {Number(b.delivery_gst) > 0 ? <Row label={t('GST on delivery')} value={money(b.delivery_gst)} /> : null}
             {Number(b.platform_fee) > 0 ? <Row label={t('Platform fee')} value={money(b.platform_fee)} /> : null}
-            {Number(b.platform_gst) > 0 ? <Row label={t('GST on platform fee')} value={money(b.platform_gst)} /> : null}
+            {/* Founder, 30 Dec 2026: all GST in one line. */}
+            <Row label={t('Taxes (GST)')} value={money(Number(b.restaurant_gst || 0) + Number(b.delivery_gst || 0) + Number(b.platform_gst || 0))} />
             {Number(b.univerin_discount) > 0 ? <Row label={t('UNIVERIN offer')} value={`−${money(b.univerin_discount)}`} green /> : null}
           </> : <>
             <Row label={t('Items total')} value={money(est.items)} />
