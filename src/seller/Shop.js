@@ -17,6 +17,7 @@ export default function Shop({ shop, onSaved }) {
     opening_time: to24(shop?.opening_time || '9:00 AM'), closing_time: to24(shop?.closing_time || '9:00 PM'),
     weekly_off: shop?.weekly_off || 'None', estimated_delivery_time: String(shop?.estimated_delivery_time || 30),
     breaks: (Array.isArray(shop?.breaks) ? shop.breaks : []).map((b) => ({ start: to24(b.start), end: to24(b.end) })),
+    pickup_code_required: !!shop?.pickup_code_required,
   }));
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -37,6 +38,7 @@ export default function Shop({ shop, onSaved }) {
         opening_time: to12(f.opening_time), closing_time: to12(f.closing_time), weekly_off: f.weekly_off,
         estimated_delivery_time: parseInt(f.estimated_delivery_time, 10) || 30,
         breaks: f.breaks.map((b) => ({ start: to12(b.start), end: to12(b.end) })),
+        pickup_code_required: f.pickup_code_required,
       } });
       setMsg({ bad: false, text: 'Saved. Buyers see the new details now.' });
       onSaved();
@@ -56,6 +58,12 @@ export default function Shop({ shop, onSaved }) {
         </div>
         <Field label={t('Address')}><input className="sw-input" value={f.address} onChange={(e) => set('address', e.target.value)} /></Field>
         <Field label={t('About the shop')}><textarea className="sw-input" rows={2} value={f.description} onChange={(e) => set('description', e.target.value)} /></Field>
+
+        <h3>{t('Pickup by delivery partner')}</h3>
+        {/* Founder, 31 Dec 2026: the restaurant chooses whether the rider must give the pickup code. */}
+        <label className="sw-check"><input type="checkbox" checked={f.pickup_code_required} onChange={(e) => set('pickup_code_required', e.target.checked)} />{' '}
+          {t('Ask the delivery partner for the pickup code')}</label>
+        <p className="sw-muted">{t('Off: the partner picks up without a code (good when you are busy or have no printer). On: the partner must scan the QR or type the 4-digit code from the slip or this panel.')}</p>
 
         <h3>{t('Timings')}</h3>
         <div className="sw-two">
