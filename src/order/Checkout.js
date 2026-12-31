@@ -123,6 +123,7 @@ export default function Checkout() {
     if (!gps) { setErr('Please share your delivery location first.'); return; }
     if (far) { setErr('This shop does not deliver to your location.'); return; }
     if (!(draft.house || '').trim() || !(draft.street || '').trim()) { setErr('Please fill your house or flat number and street or area.'); return; }
+    if ((draft.landmark || '').trim().length < 3) { setErr('Please add a landmark near your house, for example “near Rama temple, blue gate”.'); return; }   // 31 Dec 2026
     if (receiver && !/^[6-9]\d{9}$/.test(receiver.slice(-10))) { setErr('The receiver’s number must be a 10-digit mobile number.'); return; }
     working.current = true; setBusy('Preparing payment…');
     try {
@@ -157,6 +158,7 @@ export default function Checkout() {
       });
     } catch (e) {
       setErr(e.message);
+      if (e.data?.location_rough) { try { document.querySelector('.ow-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch { /* */ } }
     } finally { working.current = false; setBusy(''); }
   };
 
@@ -186,7 +188,7 @@ export default function Checkout() {
               <button key={a.id} type="button" className="ow-chip" onClick={() => { set('house', ''); set('street', a.full_address); }}>{a.label || t('Address')}: {String(a.full_address).slice(0, 40)}</button>))}</div> : null}
             <label className="ow-lab">{t('House / flat number')}<input className="ow-in" value={draft.house || ''} onChange={(e) => set('house', e.target.value)} maxLength={80} autoComplete="address-line1" /></label>
             <label className="ow-lab">{t('Street / area')}<input className="ow-in" value={draft.street || ''} onChange={(e) => set('street', e.target.value)} maxLength={120} autoComplete="address-line2" /></label>
-            <label className="ow-lab">{t('Landmark (optional)')}<input className="ow-in" value={draft.landmark || ''} onChange={(e) => set('landmark', e.target.value)} maxLength={80} /></label>
+            <label className="ow-lab">{t('Landmark (near your house)')}<input className="ow-in" value={draft.landmark || ''} onChange={(e) => set('landmark', e.target.value)} maxLength={80} placeholder={t('e.g. near Rama temple, blue gate')} /></label>
             <label className="ow-check-row"><input type="checkbox" checked={!!draft.forFamily} onChange={(e) => set('forFamily', e.target.checked)} /> <b>{t('Ordering for someone else?')}</b> <span className="ow-muted">{t('Family, friends or parents in another place')}</span></label>
             {draft.forFamily ? <div className="ow-family">
               <label className="ow-lab">{t('Their name')}<input className="ow-in" value={draft.receiverName || ''} onChange={(e) => set('receiverName', e.target.value)} maxLength={60} placeholder={t('e.g. Amma')} /></label>

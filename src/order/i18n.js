@@ -41,7 +41,7 @@ const TE = {
   'House / flat number': 'ఇంటి / ఫ్లాట్ నంబర్', 'Street / area': 'వీధి / ఏరియా', 'Landmark (optional)': 'ల్యాండ్‌మార్క్ (అవసరమైతే)',
   'Someone else receiving? Their number (optional)': 'వేరే వాళ్ళు తీసుకుంటారా? వాళ్ళ నంబర్ (అవసరమైతే)', 'Note for the restaurant (optional)': 'రెస్టారెంట్‌కు నోట్ (అవసరమైతే)', 'Less spicy, no onion…': 'కారం తక్కువ, ఉల్లిపాయ వద్దు…',
   'Offers': 'ఆఫర్లు', 'Remove': 'తీసేయండి', 'Apply': 'అప్లై', 'Coupon code': 'కూపన్ కోడ్', 'You save {amount}': '{amount} ఆదా',
-  'Bill': 'బిల్', 'Items total': 'ఐటమ్స్ మొత్తం', 'Restaurant discount': 'రెస్టారెంట్ డిస్కౌంట్', 'Taxes (GST)': 'పన్నులు (GST)',
+  'e.g. near Rama temple, blue gate': 'ఉదా: రామాలయం దగ్గర, నీలం గేటు', 'Landmark (near your house)': 'ఇంటి దగ్గర గుర్తు (landmark)', 'Bill': 'బిల్', 'Items total': 'ఐటమ్స్ మొత్తం', 'Restaurant discount': 'రెస్టారెంట్ డిస్కౌంట్', 'Taxes (GST)': 'పన్నులు (GST)',
   'GST on food': 'ఫుడ్ పై GST', 'Delivery fee': 'డెలివరీ ఫీ', 'Delivery fee ({km} km)': 'డెలివరీ ఫీ ({km} కి.మీ)',
   'GST on delivery': 'డెలివరీ పై GST', 'Platform fee': 'ప్లాట్‌ఫామ్ ఫీ', 'GST on platform fee': 'ప్లాట్‌ఫామ్ ఫీ పై GST', 'Platform fee (incl. GST)': 'ప్లాట్‌ఫామ్ ఫీ (GST తో)', 'UNIVERIN offer': 'UNIVERIN ఆఫర్',
   'FREE': 'ఫ్రీ', 'After location': 'లొకేషన్ తర్వాత', 'To pay': 'చెల్లించాల్సింది', 'You saved {amount} on this order': 'ఈ ఆర్డర్‌లో మీరు {amount} ఆదా చేశారు',
